@@ -9,7 +9,7 @@ git switch frontend
 # o: git switch backend
 ```
 
-Crear ramas de trabajo desde la correspondiente y revisar los cambios mediante PR a `main`. La rama `erp-web` conserva la primera publicación del ERP sin Electron.
+Crear ramas de trabajo desde la correspondiente y revisar los cambios mediante PR a `main`. Las ramas compartidas son `main`, `backend` y `frontend`, todas para MELISA Desktop.
 
 ## Preparación en otra computadora Windows
 
