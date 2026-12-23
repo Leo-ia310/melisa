@@ -1,0 +1,137 @@
+[
+  {
+    "test": "installed_apps",
+    "passed": true,
+    "details": [
+      "frappe",
+      "erpnext",
+      "hrms"
+    ]
+  },
+  {
+    "test": "Contabilidad",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Account": 96,
+        "Journal Entry": 1,
+        "GL Entry": 12
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Inventario",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Item": 1,
+        "Warehouse": 5,
+        "Stock Entry": 0,
+        "Stock Ledger Entry": 2
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Ventas y facturacion",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Sales Order": 0,
+        "Sales Invoice": 1
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Compras",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Purchase Order": 0,
+        "Purchase Invoice": 1
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Clientes y proveedores",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Customer": 1,
+        "Supplier": 1
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Cobros y pagos",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Payment Entry": 2,
+        "Payment Ledger Entry": 4
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Recursos humanos",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Employee": 1,
+        "Leave Application": 0
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Nomina",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Salary Structure": 1,
+        "Salary Slip": 1,
+        "Payroll Entry": 0
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Reportes",
+    "passed": true,
+    "details": {
+      "metadata_permissions_queries": {
+        "Report": 228
+      },
+      "transactional_test": false
+    }
+  },
+  {
+    "test": "Configuracion regional",
+    "passed": true,
+    "details": {
+      "language": "es",
+      "country": "Nicaragua",
+      "timezone": "America/Managua",
+      "currency": "NIO"
+    }
+  },
+  {
+    "test": "Inicio de sesion HTTP",
+    "passed": true,
+    "details": "Sesion autenticada Administrator correcta"
+  },
+  {
+    "test": "PDF de factura original",
+    "passed": true,
+    "details": {
+      "invoice": "ACC-SINV-2026-00001",
+      "bytes": 14294,
+      "source": "Formato original ERPNext por HTTP"
+    }
+  }
+]

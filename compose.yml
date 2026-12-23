@@ -1,0 +1,101 @@
+name: melisa
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '3'
+x-bench: &bench
+  image: frappe/bench@sha256:36f93b11239f98e6d9dd1d66f35a1b2f49c7062e51c68bc1d9b98178c548675f
+  restart: unless-stopped
+  logging: *logging
+  ulimits:
+    core: 0
+  working_dir: /workspace/development/frappe-bench
+  environment:
+    SHELL: /bin/bash
+    TZ: America/Managua
+    NODE_OPTIONS: --max-old-space-size=2048 --v8-pool-size=1
+    RAYON_NUM_THREADS: '2'
+    YARN_NETWORK_TIMEOUT: '120000'
+    PATH: /workspace/development/runtime/node-v26.15.1-linux-x64/bin:/home/frappe/.nvm/current/bin:/home/frappe/.local/bin:/home/frappe/.pyenv/shims:/home/frappe/.pyenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  volumes:
+    - bench-data:/workspace/development
+    - ./scripts:/opt/melisa:ro
+  depends_on:
+    mariadb:
+      condition: service_healthy
+    redis-cache:
+      condition: service_started
+    redis-queue:
+      condition: service_started
+services:
+  mariadb:
+    image: mariadb:11.8@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
+    restart: unless-stopped
+    logging: *logging
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --skip-character-set-client-handshake, --innodb-snapshot-isolation=OFF]
+    environment:
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/db_password
+      TZ: America/Managua
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    secrets: [db_password]
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+  redis-cache:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    restart: unless-stopped
+    logging: *logging
+  redis-queue:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    restart: unless-stopped
+    logging: *logging
+    command: [redis-server, --appendonly, 'yes']
+    volumes:
+      - redis-queue-data:/data
+  dev:
+    <<: *bench
+    working_dir: /workspace/development
+    command: [bash, /opt/melisa/dev.sh]
+    volumes:
+      - bench-data:/workspace/development
+      - ./scripts:/opt/melisa:ro
+      - ./.local:/run/melisa-secrets:ro
+  web:
+    <<: *bench
+    profiles: [app]
+    command: [bash, /opt/melisa/run.sh, web]
+    ports: ['127.0.0.1:8000:8000']
+    healthcheck:
+      test: [CMD, curl, -fsS, -H, 'Host: melisa.localhost', 'http://127.0.0.1:8000/api/method/ping']
+      interval: 10s
+      timeout: 10s
+      retries: 24
+      start_period: 30s
+  socketio:
+    <<: *bench
+    profiles: [app]
+    command: [bash, /opt/melisa/run.sh, socketio]
+    ports: ['127.0.0.1:9000:9000']
+  worker:
+    <<: *bench
+    profiles: [app]
+    command: [bash, /opt/melisa/run.sh, worker]
+  scheduler:
+    <<: *bench
+    profiles: [app]
+    command: [bash, /opt/melisa/run.sh, scheduler]
+  watch:
+    <<: *bench
+    profiles: [watch]
+    command: [bash, /opt/melisa/run.sh, watch]
+volumes:
+  bench-data:
+  mariadb-data:
+  redis-queue-data:
+secrets:
+  db_password:
+    file: ./.local/db-password.txt

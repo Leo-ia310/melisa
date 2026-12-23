@@ -1,0 +1,72 @@
+{
+  "captured_at": "2026-12-21T20:13:05.019696-06:00",
+  "site": "melisa.localhost",
+  "python": "3.14.11",
+  "node": "v26.15.1",
+  "yarn": "1.22.22",
+  "bench": "5.32.0",
+  "wkhtmltopdf": "wkhtmltopdf 0.12.6.1 (with patched qt)",
+  "apps": {
+    "frappe": {
+      "version": "16.67.1",
+      "commit": "ecba56a120e6b251d74146d4f7727887222973db",
+      "upstream": "https://github.com/frappe/frappe.git",
+      "shallow": false,
+      "commits_in_release_history": 61311,
+      "tracked_changes": ""
+    },
+    "erpnext": {
+      "version": "16.64.0",
+      "commit": "d22758970c61af330a666f1e2720eb8ed78750c4",
+      "upstream": "https://github.com/frappe/erpnext.git",
+      "shallow": false,
+      "commits_in_release_history": 68103,
+      "tracked_changes": "M islands/yarn.lock"
+    },
+    "hrms": {
+      "version": "16.61.0",
+      "commit": "89e50d1d9ab6c6e9cc843f38d47b910baf6e88ba",
+      "upstream": "https://github.com/frappe/hrms.git",
+      "shallow": false,
+      "commits_in_release_history": 10629,
+      "tracked_changes": "M islands/yarn.lock"
+    }
+  },
+  "installed_apps": [
+    "frappe",
+    "erpnext",
+    "hrms"
+  ],
+  "regional_settings": {
+    "language": "es",
+    "country": "Nicaragua",
+    "time_zone": "America/Managua",
+    "currency": "NIO",
+    "default_company": "MELISA Desarrollo"
+  },
+  "mariadb": "11.8.10-MariaDB-ubu2404",
+  "scheduler_enabled": true,
+  "site_config_permissions": "0o600",
+  "sample_invoices": {
+    "Sales Invoice": [
+      {
+        "name": "ACC-SINV-2026-00001",
+        "grand_total": 300.0,
+        "outstanding_amount": 0.0
+      }
+    ],
+    "Purchase Invoice": [
+      {
+        "name": "ACC-PINV-2026-00001",
+        "grand_total": 1000.0,
+        "outstanding_amount": 0.0
+      }
+    ]
+  },
+  "sample_stock": [
+    {
+      "warehouse": "Goods In Transit - MLD",
+      "actual_qty": 8.0
+    }
+  ]
+}

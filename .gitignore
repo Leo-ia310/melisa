@@ -1,0 +1,16 @@
+.local/
+.env
+development/
+upstream/
+backups/
+*.log
+__pycache__/
+!upstream/
+upstream/*
+!upstream/frappe_docker/
+docs/Factura-PRUEBA-MELISA.pdf
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.sql.gz

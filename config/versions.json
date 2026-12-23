@@ -1,0 +1,10 @@
+{
+  "frappe": "v16.67.1",
+  "erpnext": "v16.64.0",
+  "hrms": "v16.61.0",
+  "python": "3.14",
+  "node": "26.15.1",
+  "mariadb": "11.8",
+  "redis": "7.2",
+  "site": "melisa.localhost"
+}
