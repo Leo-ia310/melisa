@@ -1,39 +1,21 @@
-# Instrucciones para trabajar en MELISA
+# Melissa Desktop
 
-## Objetivo y estado
+Esta carpeta contiene el plan y la prueba técnica SQLite autorizada. No comenzar Electron hasta entregar la evidencia y recibir la indicación del usuario.
 
-Base local persistente instalada para desarrollar MELISA sobre ERPNext, Frappe y HRMS. Consultar README.md, docs/PRUEBAS.md y docs/ESTADO-INSTALADO.json. WSL 3.0.5.0 y Docker funcionan. Las aplicaciones y sus pruebas transaccionales, login, PDF y worker fueron verificadas. Distinguir las pruebas realizadas de la futura localizacion legal nicaraguense.
+Actualización: el usuario autorizó expresamente iniciar Electron tras recibir el resultado 8/9 y posponer la corrección de cobros/pagos. Se permite avanzar con el prototipo manteniendo ese defecto documentado. No confundir el prototipo Docker/WSL con el producto nativo independiente.
 
-## Arquitectura y archivos
+Estado 0.2.0: el usuario pidió completar el trabajo; SQL de cobros/pagos corregido en una copia del adaptador y módulo propio de compatibilidad bajo `runtime/`, sin modificar el volumen original. Referencia 9/9, pagos parciales/decimales/cancelaciones y restauración de sitio/adjuntos probados. Backend solo en red `backend` interna; `gateway` publica loopback. Respaldos exportados con DACL privada. Leer `desktop/ENTREGA-0.2.0.md`. Distribución completa bloqueada por 2–3 GiB libres; se solicitó al usuario liberar/conectar 20 GiB y la pregunta sigue pendiente. No afirmar que el instalador autónomo está completo.
 
-- Windows controla Docker Linux mediante Compose; no instalar Bench nativo en Windows.
-- compose.yml usa la imagen oficial de desarrollo frappe/bench y volumen Linux `melisa_bench-data` para `/workspace/development`.
-- MariaDB 11.8, Redis 7.2, procesos web/socketio/worker/scheduler separados; watch opcional.
-- Versiones: Frappe 16.67.1, ERPNext 16.64.0, HRMS 16.61.0; Python 3.14.11, Node 26.15.1 LTS, Yarn 1.22.22. Node oficial esta en el volumen runtime. Su lanzador usa --single-threaded por fallos nativos observados con las tareas de fondo de V8. Mantener el lanzador y PATH definidos; no volver al Node 24 base de la imagen sin comprobar compilaciones.
-- scripts/bootstrap.sh instala; scripts/MELISA.ps1 controla servicios desde BAT.
-- upstream/frappe_docker es el clon oficial de referencia. Conservar su licencia e historial.
-- .local y volumenes contienen credenciales y datos. Nunca leer secretos hacia logs, commits o respuestas.
+- Leer `README.md`, `PLAN-DE-IMPLEMENTACION.md` y `laboratorio/README.md`.
+- El proyecto Docker es `melissa-desktop-lab`, definido por `compose.sqlite.yml`. Usar siempre `-f compose.sqlite.yml` desde esta carpeta.
+- Mantener separado el proyecto original `Documentos/Melisa`. No ejecutar sus pruebas transaccionales ni modificar su base para esta investigación.
+- Las apps, el entorno Python, los assets de referencia y Node se comparten exclusivamente mediante montajes de solo lectura. No cambiar estos montajes a escritura para resolver incompatibilidades.
+- Nunca borrar volúmenes, bases o directorios Bench para ocultar fallos. Conservar resultados y trazas.
+- Las credenciales están en `.local`, excluidas de Git y protegidas mediante ACL. No mostrarlas en terminales, informes ni respuestas.
+- Solo datos ficticios de `MELISA Desarrollo`. No importar datos reales.
+- Puertos exclusivamente `127.0.0.1:8001` y `127.0.0.1:9001`; no publicar Redis ni bases.
+- SQLite es experimental en esta versión. Instalación, metadatos, pruebas transaccionales, recuperación, operación sin internet y empaquetado nativo son verificaciones distintas. No declarar éxito de una por resultados de otra.
+- Conservar licencias, atribuciones e historial de los proyectos oficiales. No modificar lógica contable para hacer pasar pruebas.
+- La prueba usa Docker/WSL y servicios Python/Redis. No implica que exista una aplicación Electron ni un instalador Windows sin Docker.
 
-## Reglas de desarrollo
-
-1. Primero completar instalacion y pruebas, sin alterar interfaz ni logica contable originales.
-2. Usar una app propia `melisa` para futuras extensiones. No crear datos empresariales reales sin datos proporcionados.
-3. Mantener servicios publicados solo en loopback. No exponer MariaDB ni Redis.
-4. No eliminar volumenes, directorios Bench o distribuciones WSL para resolver fallos.
-5. Conservar origen, etiquetas e historial de apps oficiales; no reescribirlos ni quitar atribuciones. Recuperar historial completo de clones superficiales cuando corresponda.
-6. Confirmar compatibilidad en pyproject.toml y documentacion oficial antes de cambiar versiones. Fijar digests de imagenes y versiones reales al finalizar instalacion.
-7. Verificar codigos de salida y registrar pruebas con evidencia. No confundir carga de pantallas con pruebas transaccionales completas.
-8. El usuario autorizo expresamente la empresa «MELISA Desarrollo» con datos de prueba. Los scripts de pruebas transaccionales pueden crear documentos ficticios claramente rotulados en esa empresa. Nunca ejecutar estas pruebas contra una empresa real.
-9. Configuracion regional: es / Nicaragua / NIO / America/Managua. No implica localizacion fiscal o laboral certificada.
-
-## Comandos
-
-Desde Windows: Instalar-MELISA.bat, Iniciar-MELISA.bat, Detener-MELISA.bat, Reiniciar-MELISA.bat, Estado-MELISA.bat.
-
-Consola: `docker compose exec dev bash`, luego `cd /workspace/development/frappe-bench`.
-
-Validacion: `docker compose config --quiet`, `bench version`, `bench --site melisa.localhost list-apps`, `bench doctor`, endpoint ping, login de administrador y pruebas funcionales por modulo. Comprobar generacion PDF, ejecucion de tareas y persistencia despues de reiniciar servicios. Hacer backup antes de migraciones y probar restauracion.
-
-## Mantenimiento del entorno
-
-WSL ya fue actualizado con firma Microsoft valida y salida 0, sin reinicio. El MSI descargado fue retirado para liberar espacio; Actualizar-WSL.ps1 lo descarga de nuevo desde Microsoft si hace falta. No reiniciar Windows automaticamente. No limpiar caches mientras Yarn/uv esten instalando. Los volcados de fallos de Node pueden ocupar varios GiB en Temp/wsl-crashes; no borrar archivos ajenos al proyecto. Vigilar el espacio libre.
+Rendimiento: `web` usa Gunicorn 23.0.0 con `melisa_wsgi:application` (middleware estático oficial, un worker/cuatro hilos). Ver `desktop/OPTIMIZACION-RENDIMIENTO.md`. El proyecto original `melisa` fue pausado para reducir la carga simultánea, sin borrar datos; no reiniciarlo automáticamente ni alterar sus archivos para optimizar Desktop. Medir antes/después y no atribuir muestras frías/calientes a un porcentaje garantizado de mejora.

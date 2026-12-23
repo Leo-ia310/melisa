@@ -1,0 +1,5 @@
+# Diagnóstico histórico: aísla TAMBIÉN la pasarela. El backend ya está aislado
+# en compose.sqlite.yml. No usar este override para operar desde Windows.
+networks:
+  default:
+    internal: true

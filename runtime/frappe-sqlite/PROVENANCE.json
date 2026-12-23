@@ -1,0 +1,9 @@
+{
+  "scope": "laboratory only; upstream mounted read-only and unchanged",
+  "change": "Guarded CTE HAVING translation, IF-to-IIF conditional compatibility, and removal of MariaDB FORCE INDEX optimizer hints; validators/calculations/bound values preserved",
+  "upstream": "https://github.com/frappe/frappe/blob/v16.67.1/frappe/database/sqlite/database.py",
+  "originalSHA256": "F9FD74467938E132C9D6888781146C0B76EC84943EFAB747D2A2682DBCB1BDDF",
+  "version": "16.67.1",
+  "overlaySHA256": "23F2976F2A6EEB6F911A4D6BFB6F7E44A8F79B846C92933FBCCC330D4583599C",
+  "normalizerSHA256": "CD61CA5EC0450565E229C389D538FD01B6649D099CC753437241C8088560670F"
+}

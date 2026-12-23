@@ -1,0 +1,15 @@
+diff --git a/runtime/frappe-sqlite/database.upstream.py b/runtime/frappe-sqlite/database.py
+index 66d8368..66baeb8 100644
+--- a/runtime/frappe-sqlite/database.upstream.py
++++ b/runtime/frappe-sqlite/database.py
+@@ -551,6 +551,10 @@ class SQLiteDatabase(SQLiteExceptionUtil, Database):
+ 			# semantics, but is safely a no-op when no transaction is active.
+ 			self._conn.commit()
+ 			return self._cursor
++		# MELISA SQLite compatibility overlay; upstream source remains unchanged.
++		from melisa_sqlite import normalize_sqlite_query, remove_mariadb_index_hints
++
++		query = normalize_sqlite_query(remove_mariadb_index_hints(query))
+ 		return self._cursor.execute(query, values)
+ 
+ 	@contextmanager

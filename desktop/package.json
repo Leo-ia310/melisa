@@ -1,0 +1,20 @@
+{
+  "name": "melisa-desktop",
+  "productName": "MELISA Desktop",
+  "version": "0.2.0",
+  "description": "Prototipo local de escritorio sobre ERPNext, Frappe, HRMS y SQLite",
+  "private": true,
+  "author": "Proyecto MELISA",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "test:desktop": "electron test/smoke.cjs",
+    "test:lifecycle": "node test/lifecycle.cjs",
+    "package": "node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "@electron/packager": "20.3.1"
+  }
+}

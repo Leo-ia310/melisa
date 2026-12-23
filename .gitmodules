@@ -1,12 +1,12 @@
-[submodule "apps/frappe"]
-	path = apps/frappe
+[submodule "backend-base/apps/frappe"]
+	path = backend-base/apps/frappe
 	url = https://github.com/frappe/frappe.git
-[submodule "apps/erpnext"]
-	path = apps/erpnext
+[submodule "backend-base/apps/erpnext"]
+	path = backend-base/apps/erpnext
 	url = https://github.com/frappe/erpnext.git
-[submodule "apps/hrms"]
-	path = apps/hrms
+[submodule "backend-base/apps/hrms"]
+	path = backend-base/apps/hrms
 	url = https://github.com/frappe/hrms.git
-[submodule "upstream/frappe_docker"]
-	path = upstream/frappe_docker
+[submodule "backend-base/upstream/frappe_docker"]
+	path = backend-base/upstream/frappe_docker
 	url = https://github.com/frappe/frappe_docker.git
