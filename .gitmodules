@@ -1,9 +1,6 @@
 [submodule "backend-base/apps/frappe"]
 	path = backend-base/apps/frappe
 	url = https://github.com/frappe/frappe.git
-[submodule "backend-base/apps/erpnext"]
-	path = backend-base/apps/erpnext
-	url = https://github.com/frappe/erpnext.git
 [submodule "backend-base/apps/hrms"]
 	path = backend-base/apps/hrms
 	url = https://github.com/frappe/hrms.git

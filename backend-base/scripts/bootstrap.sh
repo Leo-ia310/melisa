@@ -25,8 +25,13 @@ bench set-config -g redis_socketio redis://redis-queue:6379
 bench set-config -g socketio_port 9000
 bench set-config -gp developer_mode 1
 bench set-config -g chromium_path /usr/lib/chromium/chromium-headless-shell
-if [ ! -d apps/erpnext ]; then
-  bench get-app --skip-assets --branch v16.64.0 https://github.com/frappe/erpnext.git
+# ERPNext sale del repositorio (compose.override.yml), no de GitHub.
+if [ ! -f apps/erpnext/pyproject.toml ]; then
+  tar -C /opt/melisa-erpnext --exclude=./erpnext --exclude=node_modules -cf - . | tar -C apps/erpnext -xf -
+  git -C apps/erpnext init -q
+  env/bin/python -m pip install -q -e apps/erpnext
+  yarn --cwd apps/erpnext install
+  grep -qx erpnext sites/apps.txt || printf '\nerpnext\n' >> sites/apps.txt
 fi
 if [ ! -d apps/hrms ]; then
   bench get-app --skip-assets --branch v16.61.0 https://github.com/frappe/hrms.git

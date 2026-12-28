@@ -36,6 +36,8 @@ x-lab: &lab
       target: /reference/assets
       read_only: true
       volume: {subpath: frappe-bench/sites/assets, nocopy: true}
+    # ERPNext propio: se lee la carpeta del repositorio, no la copia del volumen.
+    - ./backend-base/apps/erpnext/erpnext:/workspace/development/frappe-bench/apps/erpnext/erpnext:ro
     - ./laboratorio/scripts:/opt/lab:ro
     - ./.local:/run/lab-secrets:ro
     - ./runtime/python:/opt/melisa-runtime/python:ro

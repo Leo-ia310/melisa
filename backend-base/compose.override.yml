@@ -1,0 +1,17 @@
+# ERPNext es codigo propio de MELISA: los contenedores ejecutan la carpeta del repositorio.
+x-erpnext: &erpnext ./apps/erpnext/erpnext:/workspace/development/frappe-bench/apps/erpnext/erpnext
+services:
+  dev:
+    volumes:
+      - *erpnext
+      - ./apps/erpnext:/opt/melisa-erpnext:ro
+  web:
+    volumes: [*erpnext]
+  socketio:
+    volumes: [*erpnext]
+  worker:
+    volumes: [*erpnext]
+  scheduler:
+    volumes: [*erpnext]
+  watch:
+    volumes: [*erpnext]

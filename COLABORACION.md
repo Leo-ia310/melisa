@@ -25,3 +25,7 @@ La URL del backend Desktop es http://melissa-sqlite.localhost:8001. Usuario Admi
 `backend-base` contiene los scripts del ERP base y las referencias oficiales como submódulos. El bootstrap descarga las etiquetas fijadas al volumen Linux; las fuentes e historial oficiales se conservan. Desktop usa ese código de referencia en solo lectura y sus propios datos/credenciales. Cuando no se utilice el ERP base web, detener sus servicios para no duplicar consumo de memoria.
 
 Los resultados 9/9 y los reportes descritos en los documentos corresponden al equipo de desarrollo; los archivos de evidencia y datos no se suben. Ejecutar pruebas solo sobre la empresa ficticia MELISA Desarrollo. Ver AGENTS.md y desktop/README.md antes de modificar.
+
+## ERPNext
+
+`backend-base/apps/erpnext` es código propio dentro de este repositorio (base v16.64.0), no un submódulo. Los contenedores ejecutan esa carpeta. Si ya tenías un clon anterior y `git pull` se detiene por esa carpeta, mueve o renombra `backend-base/apps/erpnext` y repite el pull. Los archivos compilados (`public/dist`) no están en Git: tras clonar o cambiar JavaScript, ejecuta `bench build --app erpnext`.
