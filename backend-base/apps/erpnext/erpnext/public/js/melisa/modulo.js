@@ -1,16 +1,6 @@
 // Pantallas de módulo de MELISA: barra de módulos, pestañas, lista y botones de acción.
 // Se incluye desde cada página; todo queda bajo window.melisa.
 (() => {
-	const MODULOS = [
-		["inicio", "Inicio", "house"],
-		["facturacion", "Facturación", "receipt-text"],
-		["inventario", "Inventario", "package"],
-		["clientes", "Clientes", "users"],
-		["proveedores", "Proveedores", "truck"],
-		["bancos", "Caja y bancos", "landmark"],
-		["contabilidad", "Contabilidad", "calculator"],
-	];
-
 	const ESTADOS = {
 		Draft: ["Borrador", "gray"],
 		Unpaid: ["Pendiente", "orange"],
@@ -21,6 +11,11 @@
 		"Credit Note Issued": ["Con nota de crédito", "gray"],
 		"Debit Note Issued": ["Con nota de débito", "gray"],
 		Cancelled: ["Anulada", "red"],
+		Open: ["Abierta", "orange"],
+		Submitted: ["Enviada", "blue"],
+		Ordered: ["Aceptada", "green"],
+		Expired: ["Vencida", "red"],
+		Lost: ["Perdida", "gray"],
 	};
 	const ESTADOS_DOCUMENTO = [["Borrador", "gray"], ["Contabilizado", "green"], ["Anulado", "red"]];
 
@@ -34,56 +29,51 @@
 	const ESTILO = `
 		.melisa-screen { display: flex; flex-direction: column; gap: var(--padding-sm); padding: var(--padding-sm) 0 var(--padding-lg); }
 		.melisa-screen .hidden { display: none !important; }
-		.melisa-modules { display: flex; flex-wrap: wrap; gap: 6px; }
-		.melisa-modules button { display: flex; gap: 6px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); color: var(--text-color); padding: 6px 12px; font-weight: 600; }
-		.melisa-modules button.active { background: var(--primary); border-color: var(--primary); color: var(--neutral); }
-		.melisa-modules button.active .icon { stroke: currentColor; }
-		.melisa-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border-color); }
-		.melisa-tabs button { border: 0; border-bottom: 3px solid transparent; background: none; padding: 8px 18px; color: var(--text-muted); font-weight: 600; }
-		.melisa-tabs button.active { border-bottom-color: var(--primary); color: var(--text-color); }
+		.melisa-tabs { display: flex; gap: 2px; border-bottom: 2px solid var(--primary); }
+		.melisa-tabs button { flex: 1 1 0; border: 1px solid var(--border-color); border-bottom: 0; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; background: var(--subtle-fg); padding: 9px 6px; color: var(--text-muted); font-weight: 700; }
+		.melisa-tabs button.active { background: var(--card-bg); color: var(--text-color); border-color: var(--primary); box-shadow: inset 0 3px 0 var(--primary); }
 		.melisa-list { display: flex; flex-direction: column; gap: var(--padding-sm); }
 		.melisa-filters { display: flex; flex-wrap: wrap; gap: var(--padding-sm); align-items: center; }
 		.melisa-filters label { display: flex; gap: 6px; align-items: center; margin: 0; color: var(--text-muted); }
 		.melisa-filters .form-control { width: auto; }
 		.melisa-filters [data-filter="search"] { flex: 1 1 240px; }
-		.melisa-grid { height: calc(100vh - 380px); min-height: 220px; overflow: auto; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); }
+		.melisa-body { display: flex; gap: var(--padding-sm); align-items: stretch; }
+		.melisa-grid { flex: 1; min-width: 0; height: calc(100vh - 400px); min-height: 220px; overflow: auto; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); }
+		.melisa-side { width: 290px; overflow: auto; height: calc(100vh - 400px); min-height: 220px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); padding: var(--padding-sm); }
+		.melisa-side h5 { text-align: center; margin: 0 0 6px; }
+		.melisa-side table { width: 100%; font-size: var(--text-sm); }
+		.melisa-side td { padding: 3px 4px; border-bottom: 1px solid var(--border-color); }
+		@media (max-width: 900px) { .melisa-side { display: none; } .melisa-tabs { overflow-x: auto; } .melisa-tabs button { flex: 0 0 auto; } }
 		.melisa-grid table { width: 100%; white-space: nowrap; }
 		.melisa-grid th { position: sticky; top: 0; background: var(--subtle-fg); color: var(--text-muted); font-weight: 600; }
-		.melisa-grid th, .melisa-grid td { padding: 7px 8px; border-bottom: 1px solid var(--border-color); }
+		.melisa-grid th, .melisa-grid td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
 		.melisa-grid .num { text-align: right; font-variant-numeric: tabular-nums; }
 		.melisa-grid tbody tr[data-name] { cursor: pointer; }
 		.melisa-grid tbody tr[data-name]:hover { background: var(--subtle-fg); }
 		.melisa-grid tbody tr.selected, .melisa-grid tbody tr.selected:hover { background: var(--highlight-color); box-shadow: inset 3px 0 0 var(--primary); }
 		.melisa-grid tr.empty td { text-align: center; color: var(--text-muted); padding: 40px; }
+		.melisa-grid tr.grupo td { font-weight: 700; }
 		.melisa-summary { display: flex; flex-wrap: wrap; gap: var(--padding-lg); align-items: center; color: var(--text-muted); }
 		.melisa-summary .totals { display: flex; flex-wrap: wrap; gap: var(--padding-lg); margin-left: auto; }
 		.melisa-summary strong { color: var(--text-color); }
-		.melisa-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-		.melisa-actions .btn { min-width: 110px; padding: 9px 14px; font-weight: 600; }
+		.melisa-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+		.melisa-actions button, .melisa-card { border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); color: var(--text-color); }
+		.melisa-actions button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 92px; padding: 8px 10px; font-size: var(--text-sm); font-weight: 600; }
+		.melisa-actions button:hover:enabled, .melisa-card:hover { border-color: var(--primary); }
+		.melisa-actions button:disabled { opacity: .4; }
 		.melisa-actions [data-exit] { margin-left: auto; }
-		.melisa-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--padding-md); }
-		.melisa-card { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: var(--padding-md); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); color: var(--text-color); }
-		.melisa-card:hover { border-color: var(--primary); }
-		.melisa-card span { color: var(--text-muted); }
+		.melisa-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--padding-md); padding-top: var(--padding-sm); }
+		.melisa-card { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: var(--padding-md) var(--padding-sm); }
+		.melisa-card span { color: var(--text-muted); font-size: var(--text-sm); }
 	`;
 
 	const esc = (value) => frappe.utils.escape_html(value == null ? "" : String(value));
 
-	const permitido = (pagina) => !frappe.boot.page_info || !!frappe.boot.page_info[pagina];
-
-	function barra_modulos($destino, actual) {
-		const $barra = $(`<nav class="melisa-modules"></nav>`).appendTo($destino);
-		MODULOS.filter(([id]) => permitido(id)).forEach(([id, texto, icono]) => {
-			$(`<button type="button">${frappe.utils.icon(icono, "sm")}<span>${texto}</span></button>`)
-				.toggleClass("active", id === actual)
-				.appendTo($barra)
-				.on("click", () => frappe.set_route(id));
-		});
-	}
+	const icono = (nombre) => frappe.utils.icon(nombre, "md");
 
 	function tarjetas($destino, lista) {
-		lista.forEach(({ titulo, ayuda, abrir }) => {
-			$(`<button type="button" class="melisa-card"><strong>${titulo}</strong><span>${ayuda}</span></button>`)
+		lista.forEach(({ titulo, ayuda, abrir, figura }) => {
+			$(`<button type="button" class="melisa-card">${icono(figura || "file-text")}<strong>${titulo}</strong><span>${ayuda || ""}</span></button>`)
 				.appendTo($destino)
 				.on("click", abrir);
 		});
@@ -105,6 +95,7 @@
 	};
 
 	const crear = (doctype, valores, texto = "Crear") => ({
+		figura: "file-plus",
 		texto,
 		primario: true,
 		libre: true,
@@ -112,10 +103,10 @@
 		hacer: (_, pantalla) => frappe.new_doc(doctype, valores ? valores(pantalla) : {}),
 	});
 
-	const abrir = (doctype) => ({ texto: "Abrir", abrir: true, hacer: (d) => frappe.set_route("Form", doctype, d.name) });
+	const abrir = (doctype) => ({ texto: "Modificar", figura: "square-pen", abrir: true, hacer: (d) => frappe.set_route("Form", doctype, d.name) });
 
 	const duplicar = (doctype) => ({
-		texto: "Duplicar",
+		texto: "Duplicar", figura: "copy",
 		cuando: () => frappe.model.can_create(doctype),
 		hacer: (d) =>
 			cargar(doctype, d.name).then((doc) => {
@@ -124,10 +115,10 @@
 			}),
 	});
 
-	const imprimir = (doctype) => ({ texto: "Imprimir", hacer: (d) => frappe.set_route("print", doctype, d.name) });
+	const imprimir = (doctype) => ({ texto: "Imprimir", figura: "printer", hacer: (d) => frappe.set_route("print", doctype, d.name) });
 
 	const contabilizar = (doctype) => ({
-		texto: "Contabilizar",
+		texto: "Contabilizar", figura: "check-check",
 		cuando: (d) => d.docstatus === 0,
 		hacer: (d, pantalla) =>
 			frappe.confirm(`¿Contabilizar ${esc(d.name)}? Después solo se podrá anular.`, () =>
@@ -138,7 +129,7 @@
 	});
 
 	const anular = (doctype) => ({
-		texto: "Anular",
+		texto: "Anular", figura: "trash-2",
 		cuando: (d) => d.docstatus === 1,
 		hacer: (d, pantalla) =>
 			frappe.confirm(`¿Anular ${esc(d.name)}? Se revertirán sus movimientos.`, () =>
@@ -151,6 +142,7 @@
 	const con_saldo = (d) => d.docstatus === 1 && !d.is_return && !["Paid", "Credit Note Issued", "Debit Note Issued"].includes(d.status);
 
 	const pagar = (doctype, texto) => ({
+		figura: "banknote",
 		texto,
 		cuando: con_saldo,
 		hacer: (d) =>
@@ -161,7 +153,7 @@
 	});
 
 	const devolver = (doctype, carpeta) => ({
-		texto: "Devolución",
+		texto: "Devolución", figura: "undo-2",
 		cuando: (d) => d.docstatus === 1 && !d.is_return,
 		hacer: (d) =>
 			abrir_generado(`erpnext.accounts.doctype.${carpeta}.${carpeta}.make_${carpeta === "sales_invoice" ? "sales_return" : "debit_note"}`, {
@@ -170,7 +162,7 @@
 	});
 
 	const correo = (doctype, titulo) => ({
-		texto: "Email",
+		texto: "Email", figura: "mail",
 		cuando: (d) => d.docstatus === 1,
 		hacer: (d) =>
 			cargar(doctype, d.name).then((doc) => {
@@ -181,6 +173,30 @@
 					attach_document_print: true,
 				});
 			}),
+	});
+
+	// el formulario de pago borra el tercero al fijar su tipo: se asigna después
+	const pago = (texto, tipo_pago, tipo) => ({
+		texto,
+		figura: "banknote",
+		cuando: () => frappe.model.can_create("Payment Entry"),
+		hacer: (d, pantalla) =>
+			frappe
+				.new_doc("Payment Entry", { company: pantalla.empresa, payment_type: tipo_pago })
+				.then(() => frappe.after_ajax())
+				.then(() => cur_frm.set_value("party_type", tipo))
+				.then(() => cur_frm.set_value("party", d.name)),
+	});
+
+	// no se borra: se desactiva y conserva su historial
+	const retirar = (doctype) => ({
+		texto: "Retirar",
+		figura: "archive",
+		cuando: (d) => !d.disabled && frappe.model.can_write(doctype),
+		hacer: (d, pantalla) =>
+			frappe.confirm(`¿Retirar ${esc(d.name)}? Dejará de ofrecerse, sin borrar su historial.`, () =>
+				frappe.db.set_value(doctype, d.name, "disabled", 1).then(() => pantalla.recargar(doctype, d.name))
+			),
 	});
 
 	const acciones_documento = (doctype, valores) => [
@@ -194,6 +210,9 @@
 
 	// documento que consulta cada vista: sin permiso de lectura no se muestra la pestaña
 	const DOCUMENTO_DE_VISTA = {
+		cotizaciones_venta: "Quotation",
+		cotizaciones_compra: "Supplier Quotation",
+		cuentas: "Account",
 		facturas: "Sales Invoice",
 		devoluciones_venta: "Sales Invoice",
 		compras: "Purchase Invoice",
@@ -219,7 +238,6 @@
 			this.pedido = 0;
 			frappe.dom.set_style(ESTILO, "melisa-estilo");
 			this.$root = $(`<div class="melisa-screen"></div>`).appendTo(page.main);
-			barra_modulos(this.$root, config.modulo);
 			this.$tabs = $(`<div class="melisa-tabs" role="tablist"></div>`).appendTo(this.$root);
 			this.$cuerpo = $(`<div></div>`).appendTo(this.$root);
 			config.pestanas = config.pestanas.filter(
@@ -254,7 +272,7 @@
 				const $cards = $(`<div class="melisa-cards"></div>`).appendTo(this.$cuerpo);
 				tarjetas(
 					$cards,
-					this.pestana.tarjetas.map(([titulo, ayuda, destino]) => ({ titulo, ayuda, abrir: () => destino(this) }))
+					this.pestana.tarjetas.map(([titulo, ayuda, destino, figura]) => ({ titulo, ayuda, figura, abrir: () => destino(this) }))
 				);
 			} else {
 				this.armar_lista();
@@ -270,16 +288,16 @@
 						<input type="search" class="form-control input-sm" data-filter="search" placeholder="Buscar">
 						${p.fechas ? `<label>Desde <input type="date" class="form-control input-sm" data-filter="from_date"></label>
 						<label>Hasta <input type="date" class="form-control input-sm" data-filter="to_date"></label>` : ""}
-						<select class="form-control input-sm" data-filter="status" aria-label="Estado">
+						${p.filtro ? `<select class="form-control input-sm" data-filter="status" aria-label="Estado">
 							<option value="">Todos</option>
 							${FILTROS[p.filtro].map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}
-						</select>
+						</select>` : ""}
 						<select class="form-control input-sm" data-filter="company" aria-label="Empresa"></select>
 					</div>
-					<div class="melisa-grid"><table>
+					<div class="melisa-body"><div class="melisa-grid"><table>
 						<thead><tr>${p.columnas.map((c) => `<th class="${c.tipo === "dinero" || c.tipo === "numero" ? "num" : ""}">${c.texto}</th>`).join("")}</tr></thead>
 						<tbody></tbody>
-					</table></div>
+					</table></div>${p.lateral ? `<aside class="melisa-side"></aside>` : ""}</div>
 					<div class="melisa-summary">
 						<span data-count></span>
 						<button type="button" class="btn btn-xs btn-default hidden" data-more>Ver más</button>
@@ -293,11 +311,11 @@
 			$empresa.val(this.empresa).on("change", () => (this.empresa = $empresa.val()));
 
 			p.acciones.forEach((accion) => {
-				accion.$boton = $(`<button type="button" class="btn ${accion.primario ? "btn-primary" : "btn-default"}">${accion.texto}</button>`)
+				accion.$boton = $(`<button type="button">${icono(accion.figura || "file-text")}<span>${accion.texto}</span></button>`)
 					.appendTo($lista.find(".melisa-actions"))
 					.on("click", () => accion.hacer(this.seleccion, this));
 			});
-			$(`<button type="button" class="btn btn-default" data-exit>Salir</button>`)
+			$(`<button type="button" data-exit>${icono("log-out")}<span>Salir</span></button>`)
 				.appendTo($lista.find(".melisa-actions"))
 				.on("click", () => frappe.set_route("inicio"));
 
@@ -337,8 +355,9 @@
 
 		cargar(inicio) {
 			const pedido = ++this.pedido;
+			const periodo = this.pestana.tercero;
 			frappe
-				.call("erpnext.accounts.melisa.get_view", {
+				.call(periodo ? "erpnext.accounts.melisa.saldos_por_periodo" : "erpnext.accounts.melisa.get_view", periodo ? { company: this.empresa, tipo: periodo } : {
 					view: this.pestana.vista,
 					company: this.empresa,
 					search: this.filtro("search"),
@@ -361,7 +380,7 @@
 				const texto = valor == null ? "" : format_currency(valor, d[columna.moneda] || moneda);
 				return `<td class="num">${texto}</td>`;
 			}
-			if (columna.tipo === "numero") return `<td class="num">${valor == null ? "" : format_number(valor)}</td>`;
+			if (columna.tipo === "numero") return `<td class="num">${valor == null ? "" : format_number(valor, null, 2)}</td>`;
 			if (columna.tipo === "estado") {
 				const [texto, color] = d.status
 					? ESTADOS[d.status] || [d.status, "gray"]
@@ -378,7 +397,7 @@
 			const $body = this.$cuerpo.find("tbody").empty();
 			this.filas.forEach((d) => {
 				$body.append(
-					`<tr data-name="${esc(d.name)}" tabindex="0">${p.columnas.map((c) => this.celda(d, c, currency)).join("")}</tr>`
+					`<tr data-name="${esc(d.name)}" tabindex="0" class="${d.is_group ? "grupo" : ""}">${p.columnas.map((c) => this.celda(d, c, currency)).join("")}</tr>`
 				);
 			});
 			if (!this.filas.length) {
@@ -392,8 +411,32 @@
 			this.seleccionar(this.seleccion && this.seleccion.name);
 		}
 
+		pintar_estado() {
+			const tipo = this.pestana.lateral;
+			if (!tipo) return;
+			const $lado = this.$cuerpo.find(".melisa-side");
+			const elegido = this.seleccion && this.seleccion.name;
+			if (!elegido) {
+				$lado.html(`<h5>Estado de cuenta</h5><p class="text-muted">Seleccione una fila.</p>`);
+				return;
+			}
+			frappe
+				.call("erpnext.accounts.melisa.estado_de_cuenta", { company: this.empresa, tipo, tercero: elegido })
+				.then(({ message }) => {
+					if (!this.seleccion || this.seleccion.name !== elegido) return;
+					const filas = message.map(
+						(d) => `<tr><td>${d.due_date ? frappe.datetime.str_to_user(d.due_date) : ""}</td><td>${esc(d.name)}</td>
+							<td class="text-right">${format_currency(d.outstanding_amount, d.party_account_currency)}</td></tr>`
+					);
+					$lado.html(`<h5>Estado de cuenta</h5><p><b>${esc(elegido)}</b></p>
+						<table><tbody>${filas.join("") || `<tr><td>Sin documentos pendientes.</td></tr>`}</tbody></table>`);
+				});
+		}
+
 		seleccionar(name) {
+			const anterior = this.seleccion && this.seleccion.name;
 			this.seleccion = this.filas.find((d) => d.name === name) || null;
+			if (!anterior || anterior !== name) this.pintar_estado();
 			this.$cuerpo.find("tbody tr").each((_, el) => {
 				$(el).toggleClass("selected", !!this.seleccion && el.dataset.name === this.seleccion.name);
 			});
@@ -414,8 +457,8 @@
 	}
 
 	window.melisa = {
-		pagina, barra_modulos, tarjetas, permitido, ESTILO,
+		pagina, tarjetas, ESTILO, icono, cargar,
 		crear, abrir, duplicar, imprimir, contabilizar, anular, pagar, devolver, correo,
-		acciones_documento, informe, con_saldo,
+		acciones_documento, informe, con_saldo, pago, retirar,
 	};
 })();

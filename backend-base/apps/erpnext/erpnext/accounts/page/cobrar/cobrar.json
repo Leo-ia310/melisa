@@ -1,0 +1,28 @@
+{
+ "creation": "2026-12-28 18:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-28 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "cobrar",
+ "owner": "Administrator",
+ "page_name": "cobrar",
+ "roles": [
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Sales User"
+  }
+ ],
+ "standard": "Yes",
+ "title": "Cuentas por cobrar"
+}

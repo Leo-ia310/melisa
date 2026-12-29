@@ -5,7 +5,7 @@ filtros se definen aquí. Los permisos se aplican con `frappe.get_list`.
 """
 
 import frappe
-from frappe.query_builder.functions import Sum
+from frappe.query_builder.functions import Max, Sum
 from frappe.utils import cint, flt
 
 PAGE_LENGTH = 50
@@ -58,8 +58,20 @@ def party_balances(rows, matches, company):
 	if balances is None:
 		return []
 	sign = 1 if party_type == "Customer" else -1
+	total = sum(balances.values())
+	gl = frappe.qb.DocType("GL Entry")
+	latest = dict(
+		frappe.qb.from_(gl)
+		.select(gl.party, Max(gl.posting_date))
+		.where((gl.company == company) & (gl.is_cancelled == 0) & (gl.party_type == party_type))
+		.where(gl.party.isin([r.name for r in rows] or [""]))
+		.groupby(gl.party)
+		.run()
+	)
 	for row in rows:
 		row.balance = sign * balances.get(row.name, 0)
+		row.share = flt(balances.get(row.name, 0) / total * 100, 2) if total else 0
+		row.last_date = latest.get(row.name)
 	label = "Por cobrar" if party_type == "Customer" else "Por pagar"
 	return [[label, sign * sum(balances.values())]]
 
@@ -69,7 +81,10 @@ def account_balances(rows, matches, company):
 	if balances is None:
 		return []
 	for row in rows:
-		row.balance = balances.get(row.name, 0)
+		row.balance = None if row.get("is_group") else balances.get(row.name, 0)
+	# en el plan de cuentas la suma de todo siempre es cero: no se muestra
+	if rows and "root_type" in rows[0]:
+		return []
 	return [["Saldo total", sum(balances.values())]]
 
 
@@ -115,6 +130,17 @@ def invoice_view(doctype, party, reference, is_return):
 		"date": "posting_date",
 		"status": INVOICE_STATUS,
 		"totals": invoice_totals,
+		"enrich": sellers if doctype == "Sales Invoice" else None,
+	}
+
+
+def quotation_view(doctype, name_field):
+	return {
+		"doctype": doctype,
+		"fields": ["name", "transaction_date", name_field, "currency", "grand_total", "status", "docstatus"],
+		"search": ["name", name_field],
+		"date": "transaction_date",
+		"status": DOC_STATUS,
 	}
 
 
@@ -134,6 +160,22 @@ def payment_view(payment_type):
 	}
 
 
+def sellers(rows, matches, company):
+	"""Vendedor de cada factura (get_list ya aplicó los permisos)."""
+	if not rows:
+		return
+	found = {}
+	for r in frappe.get_all(
+		"Sales Team",
+		filters={"parenttype": "Sales Invoice", "parent": ["in", [x.name for x in rows]]},
+		fields=["parent", "sales_person"],
+		order_by="idx",
+	):
+		found.setdefault(r.parent, []).append(r.sales_person)
+	for row in rows:
+		row.seller = ", ".join(found.get(row.name, []))
+
+
 def party_view(doctype, name_field, group_field):
 	return {
 		"doctype": doctype,
@@ -147,6 +189,16 @@ def party_view(doctype, name_field, group_field):
 
 
 VIEWS = {
+	"cotizaciones_venta": quotation_view("Quotation", "customer_name"),
+	"cotizaciones_compra": quotation_view("Supplier Quotation", "supplier_name"),
+	"cuentas": {
+		"doctype": "Account",
+		"fields": ["name", "account_number", "account_name", "root_type", "account_type", "is_group", "disabled"],
+		"search": ["name", "account_name", "account_number"],
+		"status": PARTY_STATUS,
+		"order_by": "lft asc",
+		"enrich": account_balances,
+	},
 	"facturas": invoice_view("Sales Invoice", "customer", "po_no", 0),
 	"devoluciones_venta": invoice_view("Sales Invoice", "customer", "po_no", 1),
 	"compras": invoice_view("Purchase Invoice", "supplier", "bill_no", 0),
@@ -255,3 +307,54 @@ def get_view(
 		"currency": frappe.get_cached_value("Company", company, "default_currency"),
 		"totals": totals,
 	}
+
+
+@frappe.whitelist()
+def saldos_por_periodo(company: str, tipo: str):
+	"""Saldo de cada cliente o proveedor repartido por antigüedad de vencimiento."""
+	frappe.has_permission("Company", "read", company, throw=True)
+	proveedores = tipo == "Supplier"
+	frappe.has_permission("Purchase Invoice" if proveedores else "Sales Invoice", "read", throw=True)
+	modulo = "accounts_payable.accounts_payable" if proveedores else "accounts_receivable.accounts_receivable"
+	ejecutar = frappe.get_attr(f"erpnext.accounts.report.{modulo}.execute")
+	datos = ejecutar(
+		frappe._dict(
+			company=company,
+			report_date=frappe.utils.today(),
+			ageing_based_on="Due Date",
+			calculate_ageing_with="Report Date",
+			range="30, 60, 90",
+			party_type=tipo,
+		)
+	)[1]
+	tramos = ["range0", "range1", "range2", "range3", "range4"]
+	saldos = {}
+	for d in datos:
+		if not d.get("voucher_no") or not d.get("party"):
+			continue
+		fila = saldos.setdefault(
+			d["party"], frappe._dict(name=d["party"], total=0.0, **{t: 0.0 for t in tramos})
+		)
+		for t in tramos:
+			fila[t] += flt(d.get(t))
+		fila.total += flt(d.get("outstanding"))
+	rows = sorted(saldos.values(), key=lambda f: -f.total)
+	return {
+		"rows": rows,
+		"count": len(rows),
+		"currency": frappe.get_cached_value("Company", company, "default_currency"),
+		"totals": [["Total", sum(f.total for f in rows)]],
+	}
+
+
+@frappe.whitelist()
+def estado_de_cuenta(company: str, tipo: str, tercero: str):
+	"""Documentos con saldo pendiente de un cliente o proveedor."""
+	doctype, campo = ("Purchase Invoice", "supplier") if tipo == "Supplier" else ("Sales Invoice", "customer")
+	return frappe.get_list(
+		doctype,
+		filters={"company": company, campo: tercero, "docstatus": 1, "outstanding_amount": ["!=", 0]},
+		fields=["name", "due_date", "outstanding_amount", "party_account_currency"],
+		order_by="due_date asc",
+		limit_page_length=100,
+	)

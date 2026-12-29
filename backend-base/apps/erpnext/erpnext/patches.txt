@@ -577,3 +577,4 @@ erpnext.patches.v16_0.add_item_code_warehouse_creation_index_to_serial_no
 erpnext.patches.v16_0.delete_orphan_mint_rule_link_fields
 erpnext.patches.v16_0.set_melisa_home_page
 erpnext.patches.v16_0.set_melisa_print_formats
+erpnext.patches.v16_0.hide_unused_modules

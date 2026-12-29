@@ -97,6 +97,8 @@ Se conservan la licencia GPL-3.0 y los créditos; si MELISA se entrega a tercero
 
 **Fuentes de las tasas:** búsquedas del 28/12/2026 en sitios de contabilidad y software; no se consultó ningún texto oficial de la DGI, el INSS ni La Gaceta.
 
+**Interfaz reorganizada al estilo de un sistema de escritorio (28/12/2026).** Barra fija de módulos en el orden de MONICA, pestañas, lista y fila de botones. Se ocultan el menú lateral, el lanzador de aplicaciones y los módulos sin uso contable (Manufactura, Proyectos, CRM, Soporte, Calidad y otros); no se borra código. No se hicieron: facturas en lotes ni etiquetas de productos.
+
 ## 5. Pendiente de un contador
 
 Edición aplicable, políticas contables, tasas vigentes, formatos de la DGI y ejemplos reales (sin datos sensibles) para validar.

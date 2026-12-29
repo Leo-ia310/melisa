@@ -2,10 +2,32 @@
 // formularios y ocultación del menú lateral en las pantallas de módulo.
 (() => {
 	const PREFERENCIA = "melisa_factura_completa";
-	const PANTALLAS = ["", "inicio", "facturacion", "inventario", "clientes", "proveedores", "bancos", "contabilidad"];
+	// mismo orden de módulos que un sistema de escritorio clásico
+	const MODULOS = [
+		["inicio", "Inicio", "house"],
+		["facturacion", "Facturación", "receipt-text"],
+		["inventario", "Inventario", "package"],
+		["cobrar", "Cuentas por cobrar", "hand-coins"],
+		["pagar", "Cuentas por pagar", "credit-card"],
+		["bancos", "Cuentas corrientes", "landmark"],
+		["clientes", "Clientes y proveedores", "users"],
+		["point-of-sale", "Punto de venta", "store"],
+		["contabilidad", "Contabilidad", "calculator"],
+		["planilla", "Planilla", "id-card"],
+		["parametros", "Parámetros", "settings"],
+	];
 	const ESTILO = `
 		.melisa-oculto { display: none !important; }
-		body.melisa-sin-menu .body-sidebar-container { display: none !important; }
+		.body-sidebar-container, .dock, .desk-dock, .body-dock { display: none !important; }
+		#melisa-barra { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 6px 8px; border-bottom: 1px solid var(--border-color); background: var(--subtle-fg); }
+		#melisa-barra button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 88px; max-width: 110px; padding: 6px 4px; border: 1px solid transparent; border-radius: var(--border-radius-md); background: none; color: var(--text-color); font-size: var(--text-xs); font-weight: 600; line-height: 1.2; }
+		#melisa-barra button:hover { background: var(--card-bg); border-color: var(--border-color); }
+		#melisa-barra button.active { background: var(--card-bg); border-color: var(--primary); box-shadow: inset 0 -3px 0 var(--primary); }
+		@media (max-width: 900px) {
+			#melisa-barra { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+			#melisa-barra button { flex: 0 0 auto; min-width: 76px; }
+		}
+		@media print { #melisa-barra { display: none; } }
 	`;
 
 	const VENTA_Y_COMPRA = [
@@ -90,13 +112,27 @@
 
 	Object.keys(CAMPOS).forEach((doctype) => frappe.ui.form.on(doctype, { refresh: aplicar }));
 
-	const menu_lateral = () => {
+	const permitido = (id) => !frappe.boot.page_info || !!frappe.boot.page_info[id];
+
+	const barra = () => {
 		// al arrancar puede no haber ruta todavía; un error aquí detendría la carga del escritorio
 		const ruta = frappe.get_route();
-		if (!ruta) return;
+		if (!ruta || !frappe.boot) return;
 		frappe.dom.set_style(ESTILO, "melisa-formularios");
-		document.body.classList.toggle("melisa-sin-menu", PANTALLAS.includes(ruta[0] || ""));
+		let $barra = $("#melisa-barra");
+		if (!$barra.length) {
+			const $destino = $(".main-section").first();
+			if (!$destino.length) return;
+			$barra = $(`<nav id="melisa-barra" aria-label="Módulos"></nav>`).prependTo($destino);
+			MODULOS.filter(([id]) => permitido(id)).forEach(([id, texto, icono]) => {
+				$(`<button type="button" data-modulo="${id}">${frappe.utils.icon(icono, "md")}<span>${texto}</span></button>`)
+					.appendTo($barra)
+					.on("click", () => frappe.set_route(id));
+			});
+		}
+		const actual = ruta[0] || "inicio";
+		$barra.find("button").each((_, el) => $(el).toggleClass("active", el.dataset.modulo === actual));
 	};
-	frappe.router.on("change", menu_lateral);
-	$(document).on("app_ready", menu_lateral);
+	frappe.router.on("change", barra);
+	$(document).on("app_ready", barra);
 })();

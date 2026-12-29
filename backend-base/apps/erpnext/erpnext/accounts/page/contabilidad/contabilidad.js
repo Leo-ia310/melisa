@@ -2,71 +2,88 @@
 {% include "erpnext/public/js/melisa/ajustes.js" %}
 
 melisa.pagina("contabilidad", "Contabilidad", () => {
+	const hoy = () => frappe.datetime.get_today();
 	const reporte = (nombre) => (p) => melisa.informe(nombre, { company: p.empresa });
 	const estado = (nombre, plantilla) => (p) => melisa.informe(nombre, { company: p.empresa, report_template: plantilla });
+	const ajuste = (tipo) => (p) => melisa.ajuste(tipo, p.empresa);
+	const lista = (doctype) => () => frappe.set_route("List", doctype);
 	return {
 		pestanas: [
 			{
-				texto: "Asientos",
+				texto: "Plan de cuentas",
+				vista: "cuentas",
+				filtro: "activo",
+				columnas: [
+					{ campo: "account_number", texto: "Número" },
+					{ campo: "account_name", texto: "Descripción" },
+					{ campo: "root_type", texto: "Clasificación", traducir: true },
+					{ campo: "account_type", texto: "Tipo", traducir: true },
+					{ campo: "balance", texto: "Balance", tipo: "dinero" },
+				],
+				acciones: [
+					melisa.crear("Account", (p) => ({ company: p.empresa }), "Crear cuenta"),
+					melisa.abrir("Account"),
+					{ texto: "Árbol", figura: "list-tree", libre: true, hacer: () => frappe.set_route("Tree", "Account") },
+					{
+						texto: "Movimientos",
+						figura: "file-search",
+						hacer: (d, p) =>
+							melisa.informe("General Ledger", { company: p.empresa, account: [d.name], from_date: hoy().slice(0, 4) + "-01-01", to_date: hoy() }),
+					},
+					{ texto: "Importar", figura: "upload", libre: true, hacer: () => frappe.set_route("Form", "Chart of Accounts Importer") },
+				],
+			},
+			{
+				texto: "Diario general",
 				vista: "asientos",
 				fechas: true,
 				filtro: "documento",
 				columnas: [
-					{ campo: "name", texto: "Número" },
+					{ campo: "name", texto: "Nro. asiento" },
 					{ campo: "posting_date", texto: "Fecha", tipo: "fecha" },
+					{ campo: "voucher_type", texto: "Fuente", traducir: true },
+					{ campo: "user_remark", texto: "Referencia" },
 					{ campo: "total_debit", texto: "Monto", tipo: "dinero" },
-					{ campo: "voucher_type", texto: "Tipo", traducir: true },
-					{ campo: "user_remark", texto: "Concepto" },
 					{ texto: "Estado", tipo: "estado" },
 				],
 				acciones: melisa.acciones_documento("Journal Entry", (p) => ({ company: p.empresa })),
 			},
 			{
+				texto: "Libros",
+				tarjetas: [
+					["Libro mayor", "", reporte("General Ledger"), "book-open"],
+					["Balanza de comprobación", "", reporte("Trial Balance"), "scale"],
+					["Libro de ventas y compras", "", reporte("Libro Fiscal Nicaragua"), "book"],
+					["Declaración mensual", "IVA, retenciones y anticipos", reporte("Declaracion Mensual Nicaragua"), "landmark"],
+				],
+			},
+			{
 				texto: "Estados financieros",
 				tarjetas: [
-					["Situación financiera", "Activos, pasivos y patrimonio (NIIF PYMES)", estado("Balance Sheet", "NIIF PYMES - Situación Financiera")],
-					["Resultado integral", "Ingresos, gastos y ganancia (NIIF PYMES)", estado("Profit and Loss Statement", "NIIF PYMES - Resultado Integral")],
-					["Cambios en el patrimonio", "Movimiento del capital y resultados", reporte("Estado de Cambios en el Patrimonio")],
-					["Juego completo con notas", "Los cuatro estados y sus notas, para imprimir", () => frappe.set_route("List", "Notas Estados Financieros")],
-					["Flujos de efectivo", "Entradas y salidas de efectivo (NIIF PYMES)", estado("Cash Flow", "NIIF PYMES - Flujos de Efectivo")],
+					["Situación financiera", "", estado("Balance Sheet", "NIIF PYMES - Situación Financiera")],
+					["Resultado integral", "", estado("Profit and Loss Statement", "NIIF PYMES - Resultado Integral")],
+					["Cambios en el patrimonio", "", reporte("Estado de Cambios en el Patrimonio")],
+					["Flujos de efectivo", "", estado("Cash Flow", "NIIF PYMES - Flujos de Efectivo")],
+					["Juego completo con notas", "Para imprimir", lista("Notas Estados Financieros"), "printer"],
 				],
 			},
 			{
-				texto: "Ajustes NIIF",
+				texto: "Cierre del período",
 				tarjetas: [
-					["Cuentas incobrables", "Estimación según antigüedad de la cartera", (p) => melisa.ajuste("incobrables", p.empresa)],
-					["Inventario", "Valor neto realizable de las existencias", (p) => melisa.ajuste("inventario", p.empresa)],
-					["Deterioro de activos", "Ajustar el valor de un activo fijo", () => frappe.new_doc("Asset Value Adjustment")],
-					["Provisiones", "Obligaciones de importe o fecha inciertos", (p) => melisa.ajuste("provision", p.empresa)],
-					["Impuesto diferido", "Diferencias entre libros y base fiscal", (p) => melisa.ajuste("diferido", p.empresa)],
-					["Arrendamientos", "Valor presente y tabla de amortización", (p) => melisa.ajuste("arrendamiento", p.empresa)],
+					["Cuentas incobrables", "", ajuste("incobrables")],
+					["Inventario", "Valor neto realizable", ajuste("inventario")],
+					["Depreciación y deterioro", "Activos fijos", lista("Asset"), "building"],
+					["Provisiones", "", ajuste("provision")],
+					["Impuesto diferido", "", ajuste("diferido")],
+					["Arrendamientos", "", ajuste("arrendamiento")],
+					["Cerrar el período", "Trasladar el resultado", lista("Period Closing Voucher"), "lock"],
 				],
 			},
 			{
-				texto: "Impuestos",
+				texto: "Cuentas de enlace",
 				tarjetas: [
-					["Declaración mensual", "IVA, retenciones, anticipo de IR y municipal", reporte("Declaracion Mensual Nicaragua")],
-					["Libro de ventas y compras", "RUC, base e IVA por documento", reporte("Libro Fiscal Nicaragua")],
-					["Retenciones", "Categorías de retención en la fuente", () => frappe.set_route("List", "Tax Withholding Category")],
-				],
-			},
-			{
-				texto: "Planilla",
-				tarjetas: [
-					["Configurar planilla", "INSS, INATEC, IR y prestaciones", (p) => melisa.planilla(p.empresa)],
-					["Empleados", "Ficha de cada trabajador", () => frappe.set_route("List", "Employee")],
-					["Asignar salario", "Sueldo base de cada empleado", () => frappe.set_route("List", "Salary Structure Assignment")],
-					["Generar planilla", "Colillas del mes y su asiento", () => frappe.set_route("List", "Payroll Entry")],
-					["Colillas de pago", "Detalle por empleado", () => frappe.set_route("List", "Salary Slip")],
-				],
-			},
-			{
-				texto: "Libros y catálogo",
-				tarjetas: [
-					["Catálogo de cuentas", "Árbol del plan contable", () => frappe.set_route("Tree", "Account")],
-					["Balanza de comprobación", "Sumas y saldos por cuenta", reporte("Trial Balance")],
-					["Libro mayor", "Movimientos contables", reporte("General Ledger")],
-					["Cierre de período", "Trasladar resultados al patrimonio", () => frappe.set_route("List", "Period Closing Voucher")],
+					["Cuentas de enlace", "Cuentas que usa cada operación", (p) => frappe.set_route("Form", "Company", p.empresa), "link"],
+					["Centros de costo", "", () => frappe.set_route("Tree", "Cost Center"), "git-branch"],
 				],
 			},
 		],
