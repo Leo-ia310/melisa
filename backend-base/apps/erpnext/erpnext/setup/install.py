@@ -33,6 +33,7 @@ def after_install():
 	create_default_success_action()
 	create_incoterms()
 	create_default_role_profiles()
+	frappe.db.set_default("desktop:home_page", "inicio")
 	add_company_to_session_defaults()
 	add_standard_navbar_items()
 	add_app_name()

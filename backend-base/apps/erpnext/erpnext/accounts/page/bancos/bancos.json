@@ -1,0 +1,22 @@
+{
+ "creation": "2026-12-28 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-28 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "bancos",
+ "owner": "Administrator",
+ "page_name": "bancos",
+ "roles": [
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  }
+ ],
+ "standard": "Yes",
+ "title": "Caja y bancos"
+}

@@ -4,6 +4,7 @@
  "autoname": "naming_series:",
  "creation": "2022-01-25 10:29:57.771398",
  "description": "A bill to a customer for what you sold.",
+ "default_print_format": "Factura Nicaragua",
  "doctype": "DocType",
  "documentation": "https://docs.frappe.io/erpnext/user/manual/en/sales-invoice",
  "engine": "InnoDB",
@@ -2368,7 +2369,7 @@
    "link_fieldname": "consolidated_invoice"
   }
  ],
- "modified": "2026-12-28 13:00:00.000000",
+ "modified": "2026-12-28 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Sales Invoice",

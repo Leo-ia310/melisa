@@ -5,6 +5,7 @@
  "autoname": "naming_series:",
  "creation": "2016-06-01 14:38:51.012597",
  "description": "Money you received or paid, matched against invoices.",
+ "default_print_format": "Comprobante de Caja",
  "doctype": "DocType",
  "documentation": "https://docs.frappe.io/erpnext/user/manual/en/payment-entry",
  "enable_upload_first_workflow": 1,
@@ -801,7 +802,7 @@
    "table_fieldname": "payment_entries"
   }
  ],
- "modified": "2026-11-15 00:15:39.543329",
+ "modified": "2026-12-28 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Payment Entry",

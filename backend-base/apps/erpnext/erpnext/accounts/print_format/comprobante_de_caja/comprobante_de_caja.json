@@ -1,0 +1,18 @@
+{
+ "creation": "2026-12-28 12:00:00.000000",
+ "custom_format": 1,
+ "disabled": 0,
+ "doc_type": "Payment Entry",
+ "docstatus": 0,
+ "doctype": "Print Format",
+ "html": "{%- set empresa = frappe.get_cached_doc(\"Company\", doc.company) -%}\n<div class=\"ni\">\n{% if doc.docstatus == 0 %}<div class=\"anulado\">BORRADOR - SIN VALIDEZ</div>{% elif doc.docstatus == 2 %}<div class=\"anulado\">ANULADO</div>{% endif %}\n<table><tr>\n\t<td><h2>{{ empresa.company_name }}</h2>\n\t\t{% if empresa.tax_id %}<div>RUC: {{ empresa.tax_id }}</div>{% endif %}\n\t\t{% if empresa.phone_no %}<div>Teléfono: {{ empresa.phone_no }}</div>{% endif %}\n\t\t{% if empresa.email %}<div>{{ empresa.email }}</div>{% endif %}\n\t</td>\n\t<td class=\"der\"><h3>{{ {\"Receive\": \"RECIBO DE CAJA\", \"Pay\": \"COMPROBANTE DE EGRESO\"}.get(doc.payment_type, \"TRANSFERENCIA\") }}</h3>\n\t\t<div><b>N.º {{ doc.name }}</b></div>\n\t\t<div>Fecha: {{ doc.get_formatted(\"posting_date\") }}</div>\n\t</td>\n</tr></table>\n{% set monto = \"received_amount\" if doc.payment_type == \"Receive\" else \"paid_amount\" %}\n{% if doc.party %}<div><b>{{ \"Recibimos de\" if doc.payment_type == \"Receive\" else \"Pagado a\" }}:</b> {{ doc.party_name or doc.party }}</div>\n{% else %}<div><b>De:</b> {{ doc.paid_from }} <b>a:</b> {{ doc.paid_to }}</div>{% endif %}\n<div><b>La suma de:</b> {{ doc.get_formatted(monto) }}</div>\n<div><b>Son:</b> {{ frappe.utils.money_in_words(doc.get(monto), doc.paid_to_account_currency if doc.payment_type == \"Receive\" else doc.paid_from_account_currency) }}</div>\n{% if doc.mode_of_payment %}<div><b>Forma de pago:</b> {{ _(doc.mode_of_payment) }}</div>{% endif %}\n{% if doc.reference_no %}<div><b>Referencia:</b> {{ doc.reference_no }}</div>{% endif %}\n{% if doc.references %}\n<table class=\"lineas\">\n\t<tr><th>Documento aplicado</th><th class=\"der\">Monto aplicado</th></tr>\n\t{% for ref in doc.references %}\n\t<tr><td>{{ ref.reference_name }}</td><td class=\"der\">{{ ref.get_formatted(\"allocated_amount\", doc) }}</td></tr>\n\t{% endfor %}\n</table>\n{% endif %}\n<table class=\"firmas\"><tr><td>_______________________<br>Entregué conforme</td><td>_______________________<br>Recibí conforme</td></tr></table>\n</div>",
+ "css": ".ni { font-size: 12px; color: #000; }\n.ni h2 { margin: 0; font-size: 18px; }\n.ni h3 { margin: 0; font-size: 15px; text-align: right; }\n.ni table { width: 100%; border-collapse: collapse; margin-top: 12px; }\n.ni .lineas th, .ni .lineas td { border: 1px solid #555; padding: 4px 6px; }\n.ni .der { text-align: right; }\n.ni .firmas td { width: 50%; padding-top: 50px; text-align: center; }\n.ni .anulado { border: 2px solid #000; text-align: center; font-weight: bold; padding: 4px; margin-top: 8px; }",
+ "idx": 0,
+ "modified": "2026-12-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Comprobante de Caja",
+ "owner": "Administrator",
+ "print_format_type": "Jinja",
+ "standard": "Yes"
+}

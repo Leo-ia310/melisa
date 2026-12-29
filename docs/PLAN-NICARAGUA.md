@@ -90,3 +90,5 @@ Se conservan la licencia GPL-3.0 y los créditos; si MELISA se entrega a tercero
 ## 5. Pendiente de un contador
 
 Edición aplicable, políticas contables, tasas vigentes, formatos de la DGI y ejemplos reales (sin datos sensibles) para validar.
+
+**Fase 7 en curso (28/12/2026).** Menú principal (`/desk`) y pantallas por módulo (Facturación, Inventario, Clientes, Proveedores, Caja y bancos, Contabilidad) con pestañas, lista y botones; vista simple del formulario de factura. El componente común está en `erpnext/public/js/melisa/modulo.js` y los datos en `erpnext/accounts/melisa.py`. Vista simple en ventas, compras, pagos, asientos, inventario, clientes y proveedores (`public/js/melisa/formularios.js`); formatos "Factura Nicaragua" y "Comprobante de Caja". Pendiente: confirmar con la DGI los requisitos legales de la factura (autorización, pie de imprenta), revisar roles y probar con un contador.
