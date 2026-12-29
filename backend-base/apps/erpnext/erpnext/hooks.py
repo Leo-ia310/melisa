@@ -427,6 +427,9 @@ period_closing_doctypes = [
 sqlite_search = ["erpnext.stock.doctype.item.item_search.ItemSearch"]
 
 doc_events = {
+	("Item", "Company", "Stock Settings"): {
+		"validate": "erpnext.regional.nicaragua.niif.prohibir_lifo",
+	},
 	"*": {
 		"validate": [
 			"erpnext.support.doctype.service_level_agreement.service_level_agreement.apply",

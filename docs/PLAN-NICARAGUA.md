@@ -87,6 +87,16 @@ Se conservan la licencia GPL-3.0 y los créditos; si MELISA se entrega a tercero
 
 **Fase 2 hecha (28/12/2026).** Situación financiera, resultado integral y flujos de efectivo (plantillas "NIIF PYMES - ...") y el informe "Estado de Cambios en el Patrimonio". Para empresas de Nicaragua los informes de plantilla ignoran los asientos de cierre y calculan el resultado desde ingresos y gastos. Pendiente: revisión en pantalla y por un contador, y las notas (fase 4). Las plantillas estándar de ERPNext no conocen las categorías nuevas: no usarlas con este catálogo.
 
+**Fase 3 construida, sin validar (28/12/2026).** Contabilidad → "Ajustes NIIF": incobrables por antigüedad, inventario a valor neto realizable, provisiones, impuesto diferido y arrendamiento financiero; cada uno propone un asiento en borrador (`erpnext/accounts/niif_ajustes.py`). El deterioro de activos fijos usa "Asset Value Adjustment". LIFO queda bloqueado. Falta para darla por terminada: que un contador valide cada ajuste con un ejemplo real; la numeración de secciones tampoco está cotejada. No incluye las cuotas posteriores del arrendamiento ni su reclasificación entre corto y largo plazo, y el inventario usa existencias y precios actuales.
+
+**Fase 4 construida, sin validar (28/12/2026).** "Notas Estados Financieros" (por empresa y ejercicio) imprime los cuatro estados, las políticas (texto editable) y una nota por categoría con el año anterior. Falta: revisar las políticas sugeridas y las revelaciones que exige la norma; el comparativo de los estados solo aparece si existe el ejercicio anterior.
+
+**Fase 5 construida en parte, sin validar.** Informes "Declaracion Mensual Nicaragua" y "Libro Fiscal Nicaragua"; categorías de retención 2 % (desde C$1,000) y 10 %. Falta: anexos en el formato oficial de la DGI y la alcaldía, IR anual, retenciones de otras clases y confirmar la base del anticipo y del IMI.
+
+**Fase 6 construida, sin validar.** Contabilidad → Planilla → "Configurar planilla": INSS 7 % y 21.5/22.5 %, INATEC 2 %, IR progresivo y provisiones de aguinaldo, vacaciones e indemnización (8.33 %). Probado: salario de C$20,000 → INSS C$1,400, IR C$1,636.67, neto C$16,963.33. Falta: pago de aguinaldo, vacaciones y liquidaciones, horas extra, archivo para el INSS y cálculo del IR con ingresos variables.
+
+**Fuentes de las tasas:** búsquedas del 28/12/2026 en sitios de contabilidad y software; no se consultó ningún texto oficial de la DGI, el INSS ni La Gaceta.
+
 ## 5. Pendiente de un contador
 
 Edición aplicable, políticas contables, tasas vigentes, formatos de la DGI y ejemplos reales (sin datos sensibles) para validar.

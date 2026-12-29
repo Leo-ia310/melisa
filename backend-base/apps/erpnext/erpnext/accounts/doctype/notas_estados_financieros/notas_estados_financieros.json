@@ -1,0 +1,99 @@
+{
+ "creation": "2026-12-28 17:00:00.000000",
+ "modified": "2026-12-28 17:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "Accounts",
+ "doctype": "DocType",
+ "name": "Notas Estados Financieros",
+ "engine": "InnoDB",
+ "autoname": "format:EF {fiscal_year} - {company}",
+ "default_print_format": "Estados Financieros NIIF PYMES",
+ "field_order": [
+  "company",
+  "fiscal_year",
+  "politicas_section",
+  "politicas",
+  "revelaciones_section",
+  "revelaciones"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Empresa",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "fiscal_year",
+   "label": "Ejercicio",
+   "fieldtype": "Link",
+   "options": "Fiscal Year",
+   "reqd": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "politicas_section",
+   "label": "Políticas contables",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "politicas",
+   "label": "Bases de preparación y políticas",
+   "fieldtype": "Text Editor",
+   "description": "Texto inicial sugerido: ajústelo a lo que la empresa realmente aplica"
+  },
+  {
+   "fieldname": "revelaciones_section",
+   "label": "Otras revelaciones",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "revelaciones",
+   "label": "Contingencias, partes relacionadas y hechos posteriores",
+   "fieldtype": "Text Editor"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": []
+}

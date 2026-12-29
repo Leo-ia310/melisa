@@ -27,6 +27,8 @@ DEFAULT_ACCOUNTS = {
 
 
 def setup(company=None, patch=True):
+	from erpnext.regional.nicaragua import retenciones
+
 	if not company or frappe.db.get_value("Company", company, "chart_of_accounts") != CHART:
 		return
 
@@ -36,3 +38,5 @@ def setup(company=None, patch=True):
 		)
 		if account:
 			frappe.db.set_value("Company", company, field, account)
+
+	retenciones.configurar(company)

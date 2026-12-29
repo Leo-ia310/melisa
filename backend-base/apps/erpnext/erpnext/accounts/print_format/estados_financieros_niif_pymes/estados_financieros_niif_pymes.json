@@ -1,0 +1,18 @@
+{
+ "creation": "2026-12-28 17:00:00.000000",
+ "modified": "2026-12-28 17:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "Accounts",
+ "doctype": "Print Format",
+ "name": "Estados Financieros NIIF PYMES",
+ "doc_type": "Notas Estados Financieros",
+ "custom_format": 1,
+ "disabled": 0,
+ "print_format_type": "Jinja",
+ "standard": "Yes",
+ "html": "{%- set j = doc.juego_completo() -%}\n<div class=\"ef\">\n<h2>{{ doc.company }}</h2>\n{% if j.ruc %}<div>RUC: {{ j.ruc }}</div>{% endif %}\n<div>Estados financieros del ejercicio {{ doc.fiscal_year }}, expresados en {{ j.moneda }}</div>\n{% for estado in j.estados %}\n<h3>{{ estado.titulo }}</h3>\n<table>\n\t<thead><tr><th>Partida</th>{% for c in estado.columnas %}<th class=\"der\">{{ c }}</th>{% endfor %}</tr></thead>\n\t<tbody>\n\t{% for fila in estado.filas %}\n\t<tr{% if fila.negrita %} class=\"negrita\"{% endif %}><td style=\"padding-left: {{ 4 + fila.sangria * 14 }}px !important\">{{ fila.concepto }}</td>\n\t\t{% for v in fila.valores %}<td class=\"der\">{{ frappe.utils.fmt_money(v, 2) if v is not none else \"\" }}</td>{% endfor %}</tr>\n\t{% endfor %}\n\t</tbody>\n</table>\n{% endfor %}\n<h3>Notas a los estados financieros</h3>\n<h4>1. Bases de preparación y políticas contables</h4>\n<div>{{ doc.politicas or \"\" }}</div>\n{% for nota in j.notas %}\n<h4>{{ loop.index + 1 }}. {{ nota.titulo }}</h4>\n<table>\n\t<thead><tr><th>Cuenta</th><th class=\"der\">{{ doc.fiscal_year }}</th><th class=\"der\">Año anterior</th></tr></thead>\n\t<tbody>\n\t{% for f in nota.filas %}<tr><td>{{ f.cuenta }}</td><td class=\"der\">{{ frappe.utils.fmt_money(f.actual, 2) }}</td><td class=\"der\">{{ frappe.utils.fmt_money(f.anterior, 2) }}</td></tr>{% endfor %}\n\t<tr class=\"negrita\"><td>Total</td><td class=\"der\">{{ frappe.utils.fmt_money(nota.actual, 2) }}</td><td class=\"der\">{{ frappe.utils.fmt_money(nota.anterior, 2) }}</td></tr>\n\t</tbody>\n</table>\n{% endfor %}\n{% if doc.revelaciones %}<h4>{{ j.notas|length + 2 }}. Otras revelaciones</h4><div>{{ doc.revelaciones }}</div>{% endif %}\n<table class=\"firmas\"><tr><td><span>Representante legal</span></td><td><span>Contador público autorizado</span></td></tr></table>\n</div>",
+ "css": ".ef { font-size: 11px; color: #111; }\n.ef table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }\n.ef th { border-bottom: 2px solid #111; text-align: left; padding: 3px 4px !important; color: #111; }\n.ef td { border-bottom: 1px solid #ccc; padding: 2px 4px !important; }\n.ef .der { text-align: right; white-space: nowrap; }\n.ef .negrita td { font-weight: bold; }\n.ef h3 { margin: 18px 0 6px; font-size: 14px; }\n.ef h4 { margin: 12px 0 4px; font-size: 12px; }\n.ef .firmas { margin-top: 60px; }\n.ef .firmas td { border: 0; text-align: center; width: 50%; }\n.ef .firmas span { display: inline-block; min-width: 220px; border-top: 1px solid #111; padding-top: 3px; }\n.action-banner { display: none !important; }"
+}
