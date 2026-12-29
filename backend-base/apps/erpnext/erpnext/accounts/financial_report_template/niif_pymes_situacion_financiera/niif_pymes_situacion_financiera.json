@@ -1,0 +1,446 @@
+{
+ "doctype": "Financial Report Template",
+ "name": "NIIF PYMES - Situación Financiera",
+ "template_name": "NIIF PYMES - Situación Financiera",
+ "module": "Accounts",
+ "report_type": "Balance Sheet",
+ "disabled": 0,
+ "docstatus": 0,
+ "owner": "Administrator",
+ "modified": "2026-12-28 00:00:00",
+ "rows": [
+  {
+   "data_source": "Blank Line",
+   "display_name": "ACTIVOS",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "Activos corrientes",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Efectivo y equivalentes al efectivo",
+   "reference_code": "AC1",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Cash and Cash Equivalents\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Deudores comerciales y otras cuentas por cobrar",
+   "reference_code": "AC2",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Trade Receivables\", \"Other Receivables\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Inventarios",
+   "reference_code": "AC3",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Stock Assets\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Inversiones a corto plazo",
+   "reference_code": "AC4",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Short-term Investments\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Activos por impuesto a las ganancias",
+   "reference_code": "AC5",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Current Tax Assets\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Otros activos corrientes",
+   "reference_code": "AC6",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Other Current Assets\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Total activos corrientes",
+   "reference_code": "AC",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "AC1 + AC2 + AC3 + AC4 + AC5 + AC6"
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "Activos no corrientes",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Propiedades, planta y equipo",
+   "reference_code": "ANC1",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Tangible Assets\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Propiedades de inversión",
+   "reference_code": "ANC2",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Investment Property\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Activos intangibles",
+   "reference_code": "ANC3",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Intangible Assets\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Inversiones a largo plazo",
+   "reference_code": "ANC4",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Long-term Investments\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Activos por impuestos diferidos",
+   "reference_code": "ANC5",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Deferred Tax Assets\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Otros activos no corrientes",
+   "reference_code": "ANC6",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Other Non-current Assets\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Total activos no corrientes",
+   "reference_code": "ANC",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "ANC1 + ANC2 + ANC3 + ANC4 + ANC5 + ANC6"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "TOTAL ACTIVOS",
+   "reference_code": "TA",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "AC + ANC"
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "",
+   "reference_code": "",
+   "bold_text": 0,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "PASIVOS",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "Pasivos corrientes",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Acreedores comerciales y otras cuentas por pagar",
+   "reference_code": "PC1",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Trade Payables\", \"Other Payables\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Préstamos y sobregiros",
+   "reference_code": "PC2",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Short-term Borrowings\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Impuesto a las ganancias por pagar",
+   "reference_code": "PC3",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Current Income Tax Liabilities\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Otros impuestos y retenciones por pagar",
+   "reference_code": "PC4",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Current Tax Liabilities\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Beneficios a los empleados",
+   "reference_code": "PC5",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Employee Benefit Obligations\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Anticipos de clientes",
+   "reference_code": "PC6",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Contract Liabilities\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Provisiones",
+   "reference_code": "PC7",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Short-term Provisions\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Otros pasivos corrientes",
+   "reference_code": "PC8",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Other Current Liabilities\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Total pasivos corrientes",
+   "reference_code": "PC",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "PC1 + PC2 + PC3 + PC4 + PC5 + PC6 + PC7 + PC8"
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "Pasivos no corrientes",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Préstamos a largo plazo",
+   "reference_code": "PNC1",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Long-term Borrowings\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Obligaciones por arrendamiento financiero",
+   "reference_code": "PNC2",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Lease Liabilities\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Provisiones a largo plazo",
+   "reference_code": "PNC3",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Long-term Provisions\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Pasivos por impuestos diferidos",
+   "reference_code": "PNC4",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Deferred Tax Liabilities\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Otros pasivos no corrientes",
+   "reference_code": "PNC5",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Other Non-current Liabilities\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Total pasivos no corrientes",
+   "reference_code": "PNC",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "PNC1 + PNC2 + PNC3 + PNC4 + PNC5"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "TOTAL PASIVOS",
+   "reference_code": "TP",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "PC + PNC"
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "",
+   "reference_code": "",
+   "bold_text": 0,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "PATRIMONIO",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Capital",
+   "reference_code": "PA1",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Share Capital\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Reservas y donaciones",
+   "reference_code": "PA2",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Reserves and Surplus\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Resultados acumulados",
+   "reference_code": "PA3",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "{\"or\": [[\"account_category\", \"in\", [\"Retained Earnings\"]], [\"root_type\", \"in\", [\"Income\", \"Expense\"]]]}",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "TOTAL PATRIMONIO",
+   "reference_code": "PT",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "PA1 + PA2 + PA3"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "TOTAL PASIVOS Y PATRIMONIO",
+   "reference_code": "TPP",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "TP + PT"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Descuadre (debe ser cero)",
+   "reference_code": "CHK",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "TA - TPP"
+  }
+ ]
+}

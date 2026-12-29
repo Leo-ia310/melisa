@@ -1,0 +1,139 @@
+{
+ "doctype": "Financial Report Template",
+ "name": "NIIF PYMES - Resultado Integral",
+ "template_name": "NIIF PYMES - Resultado Integral",
+ "module": "Accounts",
+ "report_type": "Profit and Loss Statement",
+ "disabled": 0,
+ "docstatus": 0,
+ "owner": "Administrator",
+ "modified": "2026-12-28 00:00:00",
+ "rows": [
+  {
+   "data_source": "Account Data",
+   "display_name": "Ingresos de actividades ordinarias",
+   "reference_code": "ING",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Revenue from Operations\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Costo de ventas",
+   "reference_code": "CV",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Cost of Goods Sold\", \"Other Direct Costs\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "GANANCIA BRUTA",
+   "reference_code": "GB",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "ING + CV"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Otros ingresos",
+   "reference_code": "OI",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Other Operating Income\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Costos de distribución y venta",
+   "reference_code": "GV",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Selling Expenses\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Gastos de administración",
+   "reference_code": "GA",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Administrative Expenses\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Otros gastos",
+   "reference_code": "OG",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Operating Expenses\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "RESULTADO DE OPERACIÓN",
+   "reference_code": "RO",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "GB + OI + GV + GA + OG"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Ingresos financieros",
+   "reference_code": "IF",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Investment Income\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Costos financieros",
+   "reference_code": "CF",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Finance Costs\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "GANANCIA ANTES DE IMPUESTOS",
+   "reference_code": "RAI",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "RO + IF + CF"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Gasto por impuesto a las ganancias",
+   "reference_code": "IMP",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Tax Expense\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "RESULTADO INTEGRAL TOTAL DEL PERIODO",
+   "reference_code": "RES",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "RAI + IMP"
+  }
+ ]
+}

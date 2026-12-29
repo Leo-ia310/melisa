@@ -1,0 +1,330 @@
+{
+ "doctype": "Financial Report Template",
+ "name": "NIIF PYMES - Flujos de Efectivo",
+ "template_name": "NIIF PYMES - Flujos de Efectivo",
+ "module": "Accounts",
+ "report_type": "Cash Flow",
+ "disabled": 0,
+ "docstatus": 0,
+ "owner": "Administrator",
+ "modified": "2026-12-28 00:00:00",
+ "rows": [
+  {
+   "data_source": "Blank Line",
+   "display_name": "Actividades de operación",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Ganancia antes de impuestos",
+   "reference_code": "O1",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "{\"and\": [[\"root_type\", \"in\", [\"Income\", \"Expense\"]], [\"account_category\", \"!=\", \"Tax Expense\"]]}",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Depreciación, amortización y deterioro",
+   "reference_code": "O2",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_type\", \"=\", \"Accumulated Depreciation\"]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Costos financieros (se muestran como pagados)",
+   "reference_code": "O3",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Finance Costs\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Ingresos financieros (se muestran en inversión)",
+   "reference_code": "O4",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Investment Income\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Deudores comerciales y otras cuentas por cobrar",
+   "reference_code": "O5",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Trade Receivables\", \"Other Receivables\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Inventarios",
+   "reference_code": "O6",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Stock Assets\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Otros activos corrientes",
+   "reference_code": "O7",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Other Current Assets\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Acreedores comerciales y otras cuentas por pagar",
+   "reference_code": "O8",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Trade Payables\", \"Other Payables\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Beneficios a los empleados y anticipos de clientes",
+   "reference_code": "O9",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Employee Benefit Obligations\", \"Contract Liabilities\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Impuestos indirectos y retenciones por pagar",
+   "reference_code": "O10",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Current Tax Liabilities\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Provisiones y otros pasivos",
+   "reference_code": "O11",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Short-term Provisions\", \"Long-term Provisions\", \"Other Current Liabilities\", \"Other Non-current Liabilities\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Intereses pagados",
+   "reference_code": "O12",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Finance Costs\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Impuesto a las ganancias pagado",
+   "reference_code": "O13",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Tax Expense\", \"Current Tax Assets\", \"Current Income Tax Liabilities\", \"Deferred Tax Assets\", \"Deferred Tax Liabilities\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Efectivo neto de actividades de operación",
+   "reference_code": "OP",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "O1 + O2 + O3 + O4 + O5 + O6 + O7 + O8 + O9 + O10 + O11 + O12 + O13"
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "Actividades de inversión",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Propiedades, planta y equipo",
+   "reference_code": "I1",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "{\"and\": [[\"account_category\", \"=\", \"Tangible Assets\"], {\"or\": [[\"account_type\", \"is\", \"not set\"], [\"account_type\", \"!=\", \"Accumulated Depreciation\"]]}]}",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Propiedades de inversión",
+   "reference_code": "I2",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Investment Property\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Activos intangibles",
+   "reference_code": "I3",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "{\"and\": [[\"account_category\", \"=\", \"Intangible Assets\"], {\"or\": [[\"account_type\", \"is\", \"not set\"], [\"account_type\", \"!=\", \"Accumulated Depreciation\"]]}]}",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Inversiones y otros activos no corrientes",
+   "reference_code": "I4",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Short-term Investments\", \"Long-term Investments\", \"Other Non-current Assets\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Intereses y dividendos recibidos",
+   "reference_code": "I5",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Investment Income\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Efectivo neto de actividades de inversión",
+   "reference_code": "IN",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "I1 + I2 + I3 + I4 + I5"
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "Actividades de financiación",
+   "reference_code": "",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Préstamos recibidos y pagados",
+   "reference_code": "F1",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Short-term Borrowings\", \"Long-term Borrowings\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Arrendamientos financieros",
+   "reference_code": "F2",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Lease Liabilities\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Aportes de capital",
+   "reference_code": "F3",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Share Capital\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Dividendos y otros movimientos del patrimonio",
+   "reference_code": "F4",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 1,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Reserves and Surplus\", \"Retained Earnings\"]]",
+   "balance_type": "Period Movement (Debits - Credits)"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Efectivo neto de actividades de financiación",
+   "reference_code": "FI",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "F1 + F2 + F3 + F4"
+  },
+  {
+   "data_source": "Blank Line",
+   "display_name": "",
+   "reference_code": "",
+   "bold_text": 0,
+   "indentation_level": 0,
+   "reverse_sign": 0
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Variación neta del efectivo",
+   "reference_code": "NETO",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "OP + IN + FI"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Efectivo al inicio del periodo",
+   "reference_code": "INI",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Cash and Cash Equivalents\"]]",
+   "balance_type": "Opening Balance"
+  },
+  {
+   "data_source": "Account Data",
+   "display_name": "Efectivo al final del periodo",
+   "reference_code": "FIN",
+   "bold_text": 0,
+   "indentation_level": 1,
+   "reverse_sign": 0,
+   "calculation_formula": "[\"account_category\", \"in\", [\"Cash and Cash Equivalents\"]]",
+   "balance_type": "Closing Balance"
+  },
+  {
+   "data_source": "Calculated Amount",
+   "display_name": "Descuadre (debe ser cero)",
+   "reference_code": "CHK",
+   "bold_text": 1,
+   "indentation_level": 0,
+   "reverse_sign": 0,
+   "calculation_formula": "FIN - INI - NETO"
+  }
+ ]
+}

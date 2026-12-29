@@ -85,7 +85,7 @@
                 },
                 "Impuestos Acreditables": {
                     "Anticipos de IR o Pago Minimo Definitivo": {
-                        "account_category": "Other Current Assets"
+                        "account_category": "Current Tax Assets"
                     },
                     "Impuesto a Valor Agregado Acreditable": {
                         "Acreditación Proporcional": {
@@ -105,19 +105,19 @@
                         }
                     },
                     "Retenciones Definitivas Sobre Rentas o Ganancias de Capital": {
-                        "account_category": "Other Current Assets"
+                        "account_category": "Current Tax Assets"
                     },
                     "Retenciones a Cuenta de IMI Acreditables": {
-                        "account_category": "Other Current Assets"
+                        "account_category": "Current Tax Assets"
                     },
                     "Retenciones a Cuenta de IR Acreditables": {
                         "Retención Operaciones Tarjeta Debito/Credito 1.5%": {
                             "account_type": "Tax",
-                            "account_category": "Other Current Assets"
+                            "account_category": "Current Tax Assets"
                         },
                         "Retención por V/Bienes o P/Servicios 2%": {
                             "account_type": "Tax",
-                            "account_category": "Other Current Assets"
+                            "account_category": "Current Tax Assets"
                         }
                     }
                 },
@@ -141,12 +141,13 @@
             "Activo no Corriente": {
                 "Activo por Impuestos Diferidos": {
                     "is_group": 1,
-                    "account_category": "Other Non-current Assets"
+                    "account_category": "Deferred Tax Assets"
                 },
                 "Activos Intangibles": {
                     "Amortización de Activos Intangibles": {
                         "is_group": 1,
-                        "account_category": "Intangible Assets"
+                        "account_category": "Intangible Assets",
+                        "account_type": "Accumulated Depreciation"
                     },
                     "Concesiones": {
                         "is_group": 1,
@@ -157,7 +158,8 @@
                         "account_category": "Intangible Assets"
                     },
                     "Deterioro de Valor de Activos Intangibles": {
-                        "account_category": "Intangible Assets"
+                        "account_category": "Intangible Assets",
+                        "account_type": "Accumulated Depreciation"
                     },
                     "Licencias": {
                         "is_group": 1,
@@ -174,10 +176,12 @@
                 },
                 "Amortizables": {
                     "Amortización de Activos Amortizables": {
-                        "account_category": "Intangible Assets"
+                        "account_category": "Intangible Assets",
+                        "account_type": "Accumulated Depreciation"
                     },
                     "Deterioro de Valor de Activos Amortizables": {
-                        "account_category": "Intangible Assets"
+                        "account_category": "Intangible Assets",
+                        "account_type": "Accumulated Depreciation"
                     },
                     "Mejoras en Bienes Arrendados": {
                         "is_group": 1,
@@ -270,6 +274,9 @@
                         "account_type": "Capital Work in Progress",
                         "account_category": "Tangible Assets"
                     }
+                },
+                "Propiedades de Inversión": {
+                    "account_category": "Investment Property"
                 }
             },
             "root_type": "Asset"
@@ -305,15 +312,19 @@
                 "Resultados": {
                     "Ajustes a Periodos Anteriores": {
                         "account_type": "Equity",
-                        "account_category": "Reserves and Surplus"
+                        "account_category": "Retained Earnings"
                     },
                     "Resultado del ejercicio": {
                         "account_type": "Equity",
-                        "account_category": "Reserves and Surplus"
+                        "account_category": "Retained Earnings"
                     },
                     "Resultados Acumulados": {
                         "account_type": "Equity",
-                        "account_category": "Reserves and Surplus"
+                        "account_category": "Retained Earnings"
+                    },
+                    "Dividendos Declarados": {
+                        "account_type": "Equity",
+                        "account_category": "Retained Earnings"
                     }
                 }
             },
@@ -340,127 +351,127 @@
             },
             "Gasto por Depreciación": {
                 "account_type": "Depreciation",
-                "account_category": "Operating Expenses"
+                "account_category": "Administrative Expenses"
             },
             "Gastos de Administración": {
                 "Alquileres": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Amortizaciones": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Ayuda a Empleados": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Capacitación al Personal": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Combustible": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Cuentas Incobrables": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Donaciones Otorgadas": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Fletes y Correos": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Gastos Varios": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "IVA Proporcional no Acreditado": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Impuesto Municipal": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Inatec": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Indemnización": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Mantenimiento y Reparaciones": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Matrícula": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Papelería": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Recolección de Basura": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Representación": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Seguros": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Servicios Básicos": {
                     "Agua Potable": {
-                        "account_category": "Operating Expenses"
+                        "account_category": "Administrative Expenses"
                     },
                     "Celular": {
-                        "account_category": "Operating Expenses"
+                        "account_category": "Administrative Expenses"
                     },
                     "Costos por Servicios WEB": {
-                        "account_category": "Operating Expenses"
+                        "account_category": "Administrative Expenses"
                     },
                     "Energía Eléctrica": {
-                        "account_category": "Operating Expenses"
+                        "account_category": "Administrative Expenses"
                     },
                     "Internet": {
-                        "account_category": "Operating Expenses"
+                        "account_category": "Administrative Expenses"
                     },
                     "Teléfono Fijo": {
-                        "account_category": "Operating Expenses"
+                        "account_category": "Administrative Expenses"
                     }
                 },
                 "Uniformes": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Vigilancia": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Gastos Pre Operativos": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Gastos de Constitución": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 },
                 "Gastos de Investigación": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Administrative Expenses"
                 }
             },
             "Gastos de Ventas": {
                 "Fletes": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Selling Expenses"
                 },
                 "Mercadeo": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Selling Expenses"
                 },
                 "Muestras Gratis": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Selling Expenses"
                 },
                 "Promociones": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Selling Expenses"
                 },
                 "Publicidad": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Selling Expenses"
                 },
                 "Regalos a Clientes": {
-                    "account_category": "Operating Expenses"
+                    "account_category": "Selling Expenses"
                 }
             },
             "Gastos por Salarios y Otras Compensaciones": {
-                "account_category": "Operating Expenses"
+                "account_category": "Administrative Expenses"
             },
             "Gastos por Servicios Profesionales y Técnicos": {
-                "account_category": "Operating Expenses"
+                "account_category": "Administrative Expenses"
             },
             "Impuesto por Rentas y Ganancias de Capital": {
                 "account_category": "Tax Expense"
@@ -503,6 +514,9 @@
                 "Diferencial Cambiario": {
                     "account_category": "Finance Costs"
                 }
+            },
+            "Impuesto a las Ganancias Diferido": {
+                "account_category": "Tax Expense"
             }
         },
         "Ingresos": {
@@ -551,11 +565,11 @@
         "Pasivo": {
             "Obligaciones por Arrendamiento Financiero a Largo Plazo": {
                 "is_group": 1,
-                "account_category": "Long-term Borrowings"
+                "account_category": "Lease Liabilities"
             },
             "Pasivo Corriente": {
                 "Anticipos de Clientes": {
-                    "account_category": "Other Current Liabilities"
+                    "account_category": "Contract Liabilities"
                 },
                 "Cuentas por Pagar Proveedores": {
                     "Bienes Adquiridos no Pagados": {
@@ -590,10 +604,10 @@
                 "Gastos por Pagar": {
                     "Prestaciones Sociales": {
                         "is_group": 1,
-                        "account_category": "Other Payables"
+                        "account_category": "Employee Benefit Obligations"
                     },
                     "Salarios por Pagar": {
-                        "account_category": "Other Payables"
+                        "account_category": "Employee Benefit Obligations"
                     },
                     "Servicios Básicos por Pagar": {
                         "is_group": 1,
@@ -607,7 +621,7 @@
                     },
                     "Impuesto sobre la Renta por Actividades Económicas": {
                         "account_type": "Tax",
-                        "account_category": "Current Tax Liabilities"
+                        "account_category": "Current Income Tax Liabilities"
                     },
                     "Impuestos Municipales": {
                         "Impuesto Municipal Sobre Ingresos": {
@@ -645,10 +659,10 @@
                 "Provisiones por Pagar": {
                     "Pasivos Laborales": {
                         "Aguinaldo por Pagar": {
-                            "account_category": "Short-term Provisions"
+                            "account_category": "Employee Benefit Obligations"
                         },
                         "Indemnización Laboral": {
-                            "account_category": "Short-term Provisions"
+                            "account_category": "Employee Benefit Obligations"
                         }
                     },
                     "Reclamos por Pagar": {
@@ -779,7 +793,7 @@
             },
             "Pasivo por Impuestos Diferidos": {
                 "is_group": 1,
-                "account_category": "Other Non-current Liabilities"
+                "account_category": "Deferred Tax Liabilities"
             },
             "root_type": "Liability"
         }

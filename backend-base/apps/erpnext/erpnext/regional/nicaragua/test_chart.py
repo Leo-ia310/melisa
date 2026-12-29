@@ -33,6 +33,7 @@ class TestNicaraguaChart(unittest.TestCase):
 		cls.name = chart["name"]
 		cls.leaves = list(leaves(chart["tree"]))
 		cls.categories = {c["account_category_name"] for c in categories}
+		cls.roots = {c["account_category_name"]: c["root_type"] for c in categories}
 
 	def test_every_account_has_a_known_category(self):
 		self.assertEqual([n for n, a in self.leaves if a.get("account_category") not in self.categories], [])
@@ -44,3 +45,22 @@ class TestNicaraguaChart(unittest.TestCase):
 	def test_default_accounts_exist(self):
 		self.assertEqual(self.name, CHART)
 		self.assertEqual(set(DEFAULT_ACCOUNTS.values()) - {n for n, _ in self.leaves}, set())
+
+	def test_templates_cover_every_category(self):
+		used = {a["account_category"] for _, a in self.leaves}
+		for folder, roots in (
+			("niif_pymes_situacion_financiera", {"Asset", "Liability", "Equity"}),
+			("niif_pymes_resultado_integral", {"Income", "Expense"}),
+			("niif_pymes_flujos_de_efectivo", {"Asset", "Liability", "Equity", "Income", "Expense"}),
+		):
+			path = ERPNEXT / f"accounts/financial_report_template/{folder}/{folder}.json"
+			formulas = " ".join(
+				r.get("calculation_formula", "") for r in json.loads(path.read_text(encoding="utf-8"))["rows"]
+			)
+			needed = {c for c in used if self.roots[c] in roots}
+			if folder != "niif_pymes_flujos_de_efectivo":
+				missing = {c for c in needed if f'"{c}"' not in formulas}
+			else:
+				# ingresos y gastos entran completos por "root_type" en la primera fila
+				missing = {c for c in needed if self.roots[c] not in ("Income", "Expense") and f'"{c}"' not in formulas}
+			self.assertEqual(missing, set(), folder)

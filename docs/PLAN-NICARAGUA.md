@@ -83,7 +83,9 @@ Se conservan la licencia GPL-3.0 y los créditos; si MELISA se entrega a tercero
 | 6. Nómina | INSS, INATEC, IR, prestaciones | Planilla de prueba verificada |
 | 7. Interfaz | Menús, roles, impresión | Un contador completa el ciclo sin ayuda |
 
-**Fase 1 hecha (28/12/2026).** Pendiente para la fase 2: categorías propias de la norma (impuesto diferido, propiedades de inversión, beneficios a empleados, anticipos de clientes, gastos de venta y administración), junto con las plantillas en español.
+**Fase 1 hecha (28/12/2026).** Catálogo, cuentas predeterminadas e IVA.
+
+**Fase 2 hecha (28/12/2026).** Situación financiera, resultado integral y flujos de efectivo (plantillas "NIIF PYMES - ...") y el informe "Estado de Cambios en el Patrimonio". Para empresas de Nicaragua los informes de plantilla ignoran los asientos de cierre y calculan el resultado desde ingresos y gastos. Pendiente: revisión en pantalla y por un contador, y las notas (fase 4). Las plantillas estándar de ERPNext no conocen las categorías nuevas: no usarlas con este catálogo.
 
 ## 5. Pendiente de un contador
 

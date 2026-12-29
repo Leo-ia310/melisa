@@ -743,7 +743,12 @@ class FinancialQueryBuilder:
 			# Account Closing Balance
 			is_pcv = table.is_period_closing_voucher_entry == 1
 
-		query = query.where(~is_pcv | table.account.isin(closing_heads))
+		# Nicaragua: el resultado se calcula siempre desde ingresos y gastos, asi que el cierre
+		# se ignora completo para no contarlo dos veces en el patrimonio.
+		if frappe.get_cached_value("Company", self.company, "country") == "Nicaragua":
+			query = query.where(~is_pcv)
+		else:
+			query = query.where(~is_pcv | table.account.isin(closing_heads))
 
 		if self.filters.get("project"):
 			projects = self.filters.get("project")

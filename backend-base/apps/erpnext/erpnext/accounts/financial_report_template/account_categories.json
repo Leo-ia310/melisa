@@ -2,7 +2,7 @@
   {
     "account_category_name": "Cash and Cash Equivalents",
     "root_type": "Asset",
-    "description": "Cash on hand, demand deposits, and short-term highly liquid investments readily convertible to cash with original maturities of three months or less. Examples: Cash in hand, bank current accounts, money market funds, treasury bills \u22643 months."
+    "description": "Cash on hand, demand deposits, and short-term highly liquid investments readily convertible to cash with original maturities of three months or less. Examples: Cash in hand, bank current accounts, money market funds, treasury bills ≤3 months."
   },
   {
     "account_category_name": "Cost of Goods Sold",
@@ -143,5 +143,60 @@
     "account_category_name": "Trade Receivables",
     "root_type": "Asset",
     "description": "Amounts due from customers for goods sold or services provided in ordinary course of business. Examples: Accounts receivable, notes receivable from customers, unbilled revenue."
+  },
+  {
+    "account_category_name": "Investment Property",
+    "root_type": "Asset",
+    "description": "Propiedades de inversion (NIIF para las PYMES, seccion 16)."
+  },
+  {
+    "account_category_name": "Current Tax Assets",
+    "root_type": "Asset",
+    "description": "Anticipos y retenciones de impuesto a las ganancias a favor."
+  },
+  {
+    "account_category_name": "Deferred Tax Assets",
+    "root_type": "Asset",
+    "description": "Activos por impuestos diferidos (seccion 29)."
+  },
+  {
+    "account_category_name": "Current Income Tax Liabilities",
+    "root_type": "Liability",
+    "description": "Impuesto a las ganancias por pagar."
+  },
+  {
+    "account_category_name": "Deferred Tax Liabilities",
+    "root_type": "Liability",
+    "description": "Pasivos por impuestos diferidos (seccion 29)."
+  },
+  {
+    "account_category_name": "Employee Benefit Obligations",
+    "root_type": "Liability",
+    "description": "Beneficios a los empleados por pagar (seccion 28)."
+  },
+  {
+    "account_category_name": "Contract Liabilities",
+    "root_type": "Liability",
+    "description": "Anticipos de clientes (seccion 23)."
+  },
+  {
+    "account_category_name": "Lease Liabilities",
+    "root_type": "Liability",
+    "description": "Obligaciones por arrendamiento financiero (seccion 20)."
+  },
+  {
+    "account_category_name": "Retained Earnings",
+    "root_type": "Equity",
+    "description": "Resultados acumulados, ajustes y dividendos."
+  },
+  {
+    "account_category_name": "Selling Expenses",
+    "root_type": "Expense",
+    "description": "Costos de distribucion y venta."
+  },
+  {
+    "account_category_name": "Administrative Expenses",
+    "root_type": "Expense",
+    "description": "Gastos de administracion."
   }
 ]
