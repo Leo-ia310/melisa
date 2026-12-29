@@ -1253,3 +1253,62 @@ var select_loyalty_program = function (frm, loyalty_programs) {
 
 	dialog.show();
 };
+
+// --- Vista simple: solo lo necesario para facturar, con acceso al formulario completo ---
+
+const CAMPOS_VISTA_SIMPLE = new Set([
+	"company",
+	"customer",
+	"posting_date",
+	"due_date",
+	"payment_terms_template",
+	"po_no",
+	"return_against",
+	"currency",
+	"conversion_rate",
+	"update_stock",
+	"set_warehouse",
+	"items",
+	"total_qty",
+	"net_total",
+	"taxes_and_charges",
+	"taxes",
+	"total_taxes_and_charges",
+	"additional_discount_percentage",
+	"discount_amount",
+	"grand_total",
+	"rounded_total",
+	"in_words",
+	"outstanding_amount",
+]);
+const PREFERENCIA_VISTA = "melisa_factura_completa";
+
+function aplicar_vista_simple(frm) {
+	const simple = localStorage.getItem(PREFERENCIA_VISTA) !== "1";
+	frappe.dom.set_style(".factura-oculto { display: none !important; }", "factura-vista-simple");
+
+	const visible = (field) => CAMPOS_VISTA_SIMPLE.has(field.df.fieldname);
+	Object.values(frm.fields_dict).forEach((field) => {
+		if (["Section Break", "Column Break", "Tab Break"].includes(field.df.fieldtype)) return;
+		field.$wrapper && field.$wrapper.toggleClass("factura-oculto", simple && !visible(field));
+	});
+	(frm.layout.sections || []).forEach((section) => {
+		section.wrapper.toggleClass("factura-oculto", simple && !section.fields_list.some(visible));
+	});
+	(frm.layout.tabs || []).forEach((tab, index) => {
+		if (!index) return;
+		tab.tab_link.toggleClass("factura-oculto", simple);
+		if (simple && tab.is_active()) frm.layout.tabs[0].set_active();
+	});
+
+	frm.remove_custom_button("Ver todos los campos");
+	frm.remove_custom_button("Vista simple");
+	frm.add_custom_button(simple ? "Ver todos los campos" : "Vista simple", () => {
+		localStorage.setItem(PREFERENCIA_VISTA, simple ? "1" : "0");
+		aplicar_vista_simple(frm);
+	});
+}
+
+frappe.ui.form.on("Sales Invoice", {
+	refresh: aplicar_vista_simple,
+});
