@@ -15,7 +15,7 @@ melisa.pagina("contabilidad", "Contabilidad", () => {
 				filtro: "activo",
 				columnas: [
 					{ campo: "account_number", texto: "Número" },
-					{ campo: "account_name", texto: "Descripción" },
+					{ campo: "account_name", texto: "Descripción", traducir: true },
 					{ campo: "root_type", texto: "Clasificación", traducir: true },
 					{ campo: "account_type", texto: "Tipo", traducir: true },
 					{ campo: "balance", texto: "Balance", tipo: "dinero" },

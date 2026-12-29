@@ -43,7 +43,7 @@ melisa.pagina("bancos", "Cuentas corrientes", () => {
 				filtro: "activo",
 				columnas: [
 					{ campo: "account_number", texto: "Código" },
-					{ campo: "account_name", texto: "Cuenta" },
+					{ campo: "account_name", texto: "Cuenta", traducir: true },
 					{ campo: "account_type", texto: "Tipo", traducir: true },
 					{ campo: "balance", texto: "Saldo", tipo: "dinero" },
 				],

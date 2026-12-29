@@ -9,6 +9,8 @@ desktop/evidencias/*
 laboratorio/evidencias/
 distribucion/
 *.pdf
+!/output/pdf/MELISA-Manual-de-uso.pdf
+!/output/pdf/MELISA-Manual-de-uso-basico.pdf
 *.tar.gz
 *.zip
 *.db

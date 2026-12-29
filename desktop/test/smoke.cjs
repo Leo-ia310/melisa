@@ -28,10 +28,10 @@ ready.then(async state => {
   const loggedUser = await win.webContents.executeJavaScript("fetch('/api/method/frappe.auth.get_logged_user').then(r=>r.json()).then(d=>d.message)");
   assert.equal(loggedUser, 'Administrator');
   check('Login Administrator dentro de Electron', 'Autenticación local correcta');
-  await win.loadURL('http://melissa-sqlite.localhost:8001/desk/setup/home');
+  await win.loadURL('http://melissa-sqlite.localhost:8001/desk/inicio');
   let boot;
   for (let attempt = 0; attempt < 60; attempt++) {
-    boot = await win.webContents.executeJavaScript("Boolean(document.getElementById('desk-dock') && document.body.innerText.includes('Nueva Factura de Venta'))");
+    boot = await win.webContents.executeJavaScript("Boolean(document.getElementById('melisa-barra') && document.querySelector('.melisa-card') && document.body.innerText.includes('Facturación'))");
     if (boot) break;
     await delay(1000);
   }
@@ -66,6 +66,8 @@ ready.then(async state => {
   }
   check('Servicios de datos conectados solo a la red privada',networks);
   await delay(1500);
+  win.show();
+  await delay(1000);
   fs.writeFileSync(path.join(evidenceDir, 'desktop.png'), (await win.webContents.capturePage()).toPNG());
   const siteApps = JSON.parse(await backend.compose(['exec','-T','-w','/workspace/development/frappe-bench','dev','env/bin/python','-c',
     "import frappe,json; frappe.init(site='melissa-sqlite.localhost',sites_path='sites'); frappe.connect(); print(json.dumps({'db_type':frappe.conf.db_type,'apps':frappe.get_installed_apps()})); frappe.destroy()"]));

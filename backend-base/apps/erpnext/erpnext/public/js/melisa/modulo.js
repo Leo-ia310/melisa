@@ -162,7 +162,7 @@
 	});
 
 	const correo = (doctype, titulo) => ({
-		texto: "Email", figura: "mail",
+		texto: "Correo", figura: "mail",
 		cuando: (d) => d.docstatus === 1,
 		hacer: (d) =>
 			cargar(doctype, d.name).then((doc) => {
@@ -253,7 +253,17 @@
 
 		lista_empresas() {
 			const preferida = frappe.defaults.get_user_default("Company");
-			return frappe.db.get_list("Company", { pluck: "name", limit: 0 }).then((empresas) => {
+			// Reutilizar solo la lista de empresas durante 30 s; las operaciones se
+			// consultan siempre al servidor y conservan permisos y saldos actuales.
+			if (!frappe._melisa_empresas || Date.now() > frappe._melisa_empresas.hasta) {
+				const entrada = { hasta: Date.now() + 30000 };
+				entrada.pedido = frappe.db.get_list("Company", { pluck: "name", limit: 0 }).catch((error) => {
+					if (frappe._melisa_empresas === entrada) delete frappe._melisa_empresas;
+					throw error;
+				});
+				frappe._melisa_empresas = entrada;
+			}
+			return frappe._melisa_empresas.pedido.then((empresas) => {
 				this.empresas = empresas;
 				this.empresa = empresas.includes(preferida) ? preferida : empresas[0];
 			});
@@ -383,7 +393,7 @@
 			if (columna.tipo === "numero") return `<td class="num">${valor == null ? "" : format_number(valor, null, 2)}</td>`;
 			if (columna.tipo === "estado") {
 				const [texto, color] = d.status
-					? ESTADOS[d.status] || [d.status, "gray"]
+			? ESTADOS[d.status] || [__(d.status), "gray"]
 					: d.disabled !== undefined
 						? d.disabled ? ["Inactivo", "gray"] : ["Activo", "green"]
 						: ESTADOS_DOCUMENTO[d.docstatus];
@@ -395,11 +405,9 @@
 		pintar({ count, totals, currency }) {
 			const p = this.pestana;
 			const $body = this.$cuerpo.find("tbody").empty();
-			this.filas.forEach((d) => {
-				$body.append(
+			$body.html(this.filas.map((d) => (
 					`<tr data-name="${esc(d.name)}" tabindex="0" class="${d.is_group ? "grupo" : ""}">${p.columnas.map((c) => this.celda(d, c, currency)).join("")}</tr>`
-				);
-			});
+			)).join(""));
 			if (!this.filas.length) {
 				$body.append(`<tr class="empty"><td colspan="${p.columnas.length}">No hay registros con este filtro.</td></tr>`);
 			}

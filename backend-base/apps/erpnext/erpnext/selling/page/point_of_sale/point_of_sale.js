@@ -9,6 +9,10 @@ frappe.pages["point-of-sale"].on_page_load = function (wrapper) {
 	});
 
 	frappe.require("point-of-sale.bundle.js", function () {
+		// Adaptación de presentación sobre el bundle base; no cambia operaciones.
+		erpnext.PointOfSale.Controller.prototype.set_opening_entry_status = function () {
+			this.page.set_title_sub(`<span class="indicator orange"><a class="text-muted" href="#Form/POS%20Opening%20Entry/${encodeURIComponent(this.pos_opening)}">Abierto el ${frappe.datetime.str_to_user(this.pos_opening_time)}</a></span>`);
+		};
 		wrapper.pos = new erpnext.PointOfSale.Controller(wrapper);
 		window.cur_pos = wrapper.pos;
 	});

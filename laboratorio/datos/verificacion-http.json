@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-29T16:10:25.711Z",
+  "passed": true,
+  "checks": [
+    {
+      "test": "Empleados con nombres naturales",
+      "passed": true,
+      "count": 41
+    },
+    {
+      "test": "Vista facturas",
+      "passed": true,
+      "count": 652
+    },
+    {
+      "test": "Vista clientes",
+      "passed": true,
+      "count": 301
+    },
+    {
+      "test": "Vista proveedores",
+      "passed": true,
+      "count": 61
+    },
+    {
+      "test": "Vista productos",
+      "passed": true,
+      "count": 456
+    },
+    {
+      "test": "Productos del punto de venta",
+      "passed": true,
+      "count": 40
+    }
+  ]
+}

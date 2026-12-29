@@ -47,7 +47,7 @@ code_only_modules = {
 
 develop_version = "15.x.x-develop"
 
-app_include_js = ["erpnext.bundle.js", "/assets/erpnext/js/melisa/formularios.js"]
+app_include_js = ["erpnext.bundle.js", "/assets/erpnext/js/melisa/formularios.js", "/assets/erpnext/js/melisa/escritorio.js"]
 app_include_css = "erpnext.bundle.css"
 web_include_css = "erpnext-web.bundle.css"
 email_css = "email_erpnext.bundle.css"

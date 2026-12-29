@@ -14,9 +14,13 @@ if(-not(Test-Path -LiteralPath $secret)){
 }
 & docker volume inspect melisa_bench-data --format '{{.Name}}' | Out-Null
 if($LASTEXITCODE -ne 0){throw 'Primero instalar backend-base con Instalar-MELISA.bat. Ver COLABORACION.md.'}
+& docker compose -f compose.sqlite.yml run --rm --no-deps stage
+if($LASTEXITCODE -ne 0){throw 'No se pudo preparar el código y los recursos del escritorio'}
 & docker compose -f compose.sqlite.yml up -d dev
 if($LASTEXITCODE -ne 0){throw 'No se pudo iniciar el entorno de desarrollo'}
 & docker compose -f compose.sqlite.yml exec -T dev python /opt/lab/prepare.py
 if($LASTEXITCODE -ne 0){throw 'No se pudo preparar Bench'}
 & docker compose -f compose.sqlite.yml exec -T dev bash /opt/lab/install.sh
 if($LASTEXITCODE -ne 0){throw 'No se pudo instalar el sitio SQLite; conservar el error y los datos'}
+& docker compose -f compose.sqlite.yml exec -T -w /workspace/development/frappe-bench dev env/bin/python /opt/lab/configure_desktop.py
+if($LASTEXITCODE -ne 0){throw 'No se pudo aplicar el logo y el vocabulario en español'}

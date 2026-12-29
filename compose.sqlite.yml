@@ -36,8 +36,12 @@ x-lab: &lab
       target: /reference/assets
       read_only: true
       volume: {subpath: frappe-bench/sites/assets, nocopy: true}
-    # ERPNext propio: se lee la carpeta del repositorio, no la copia del volumen.
-    - ./backend-base/apps/erpnext/erpnext:/workspace/development/frappe-bench/apps/erpnext/erpnext:ro
+    # Snapshot propio sobre disco Linux; nunca escribir en las apps de referencia.
+    - type: volume
+      source: lab-data
+      target: /workspace/development/frappe-bench/apps/erpnext/erpnext
+      read_only: true
+      volume: {subpath: melisa-code/erpnext, nocopy: true}
     - ./laboratorio/scripts:/opt/lab:ro
     - ./.local:/run/lab-secrets:ro
     - ./runtime/python:/opt/melisa-runtime/python:ro
@@ -45,6 +49,20 @@ x-lab: &lab
   depends_on: [redis-cache, redis-queue]
   networks: [backend]
 services:
+  stage:
+    image: frappe/bench@sha256:36f93b11239f98e6d9dd1d66f35a1b2f49c7062e51c68bc1d9b98178c548675f
+    profiles: [maintenance]
+    command: [python, /opt/lab/stage_desktop.py]
+    volumes:
+      - lab-data:/workspace/development
+      - ./backend-base/apps/erpnext/erpnext:/opt/melisa-source:ro
+      - ./laboratorio/scripts:/opt/lab:ro
+      - type: volume
+        source: reference-code
+        target: /reference/erpnext-dist
+        read_only: true
+        volume: {subpath: frappe-bench/apps/erpnext/erpnext/public/dist, nocopy: true}
+    networks: [backend]
   redis-cache:
     image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
     networks: [backend]

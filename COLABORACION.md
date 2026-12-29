@@ -26,6 +26,29 @@ La URL del backend Desktop es http://melissa-sqlite.localhost:8001. Usuario Admi
 
 Los resultados 9/9 y los reportes descritos en los documentos corresponden al equipo de desarrollo; los archivos de evidencia y datos no se suben. Ejecutar pruebas solo sobre la empresa ficticia MELISA Desarrollo. Ver AGENTS.md y desktop/README.md antes de modificar.
 
-## ERPNext
+## Información ficticia compartida
+
+El repositorio incluye los nombres, reglas y scripts de generación de la
+información agregada, además de manuales y un resumen de conciliación en
+`laboratorio/datos/`. No contiene la base SQLite, credenciales ni respaldos.
+
+En otra instalación Desktop ya preparada, ejecutar `Ampliar-Datos.ps1` desde la
+raíz. Si falta el conjunto inicial, lo crea antes de ampliar personal, compras,
+ventas, contactos, bancos y logística. La carga usa datos ficticios de 2026 y
+puede tardar varios minutos; cierra formularios antes de ejecutarla. Conserva
+manifiestos para reanudar. El ensayo completo publicado corresponde al equipo
+de desarrollo; la preparación en una máquina limpia sigue pendiente de prueba.
+
+Los registros adicionales introducidos manualmente en esta computadora no se
+trasladan por `git pull`; los datos generados se recrean mediante los scripts.
+
+## Código ERPNext
+
+Actualización Desktop del 29/12/2026: después de traer cambios de código, cerrar
+formularios y ejecutar `./Actualizar-Codigo-Desktop.ps1`. Copia las fuentes del
+repositorio (solo lectura) al volumen privado Linux, conserva los bundles base,
+respalda, migra el sitio SQLite y aplica marca/idioma. El arranque normal reutiliza
+esa copia: no recorre miles de archivos de Windows en cada apertura. No ejecutar
+el comando de migración del sitio MariaDB original para actualizar Desktop.
 
 `backend-base/apps/erpnext` es código propio dentro de este repositorio (base v16.64.0), no un submódulo. Los contenedores ejecutan esa carpeta. Si ya tenías un clon anterior y `git pull` se detiene por esa carpeta, mueve o renombra `backend-base/apps/erpnext` y repite el pull. Los archivos compilados (`public/dist`) no están en Git: tras clonar o cambiar JavaScript, ejecuta `bench build --app erpnext`.

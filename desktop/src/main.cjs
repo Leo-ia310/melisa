@@ -1,5 +1,6 @@
 const { app, BrowserWindow, Menu, dialog } = require('electron');
 const path = require('node:path');
+const fs = require('node:fs');
 const { Backend, findProjectRoot } = require('./backend.cjs');
 const { SITE, allowedURL, allowedRequest, webPreferences } = require('./security.cjs');
 const { exportBackup } = require('./maintenance.cjs');
@@ -28,6 +29,14 @@ const ready = locked ? app.whenReady().then(async () => {
   win = new BrowserWindow({ width: 1360, height: 900, minWidth: 900, minHeight: 640,
     title: 'MELISA Desktop', backgroundColor: '#f6f8fb', webPreferences });
   const session = win.webContents.session;
+  // Invalidate HTTP 404s cached while the ERPNext dist overlay was missing.
+  // Keep cookies, login, user preferences and the normal cache on later starts.
+  const cacheMarker = path.join(app.getPath('userData'), 'melisa-assets-version.txt');
+  const assetsVersion = 'linux-assets-20261229-1';
+  if (!fs.existsSync(cacheMarker) || fs.readFileSync(cacheMarker, 'utf8') !== assetsVersion) {
+    await session.clearCache();
+    fs.writeFileSync(cacheMarker, assetsVersion);
+  }
   session.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   session.setPermissionCheckHandler(() => false);
   session.webRequest.onBeforeRequest({ urls: ['http://*/*','https://*/*','ws://*/*','wss://*/*','ftp://*/*'] },
@@ -49,7 +58,7 @@ const ready = locked ? app.whenReady().then(async () => {
   });
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'Archivo', submenu: [
-      { label: 'Inicio', click: () => win.loadURL(`${SITE}/desk/setup/home`).catch(showError) },
+      { label: 'Inicio', click: () => win.loadURL(`${SITE}/desk/inicio`).catch(showError) },
       { label: 'Imprimir…', accelerator: 'CmdOrCtrl+P', click: () => win.webContents.print({ silent: false }) },
       { id:'backup', label:'Crear copia de seguridad…', click:async()=>{
         if(backupJob)return;
@@ -88,7 +97,7 @@ const ready = locked ? app.whenReady().then(async () => {
     if (!win.isDestroyed()) win.webContents.executeJavaScript(
       `document.getElementById('status').textContent=${JSON.stringify(message)}`).catch(() => {});
   });
-  if (!win.isDestroyed()) await win.loadURL(`${SITE}/desk/setup/home`);
+  if (!win.isDestroyed()) await win.loadURL(`${SITE}/desk/inicio`);
   return { win, backend, root };
 }) : Promise.resolve(null);
 

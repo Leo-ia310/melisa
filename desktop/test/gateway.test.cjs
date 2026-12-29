@@ -3,6 +3,20 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const { once } = require('node:events');
 const { createGateway } = require('../../runtime/gateway.cjs');
+
+test('El puerto web envía Socket.IO al servicio realtime y conserva la API web', async t => {
+  const web=http.createServer((_req,res)=>res.end('web'));
+  const realtime=http.createServer((_req,res)=>res.end('realtime'));
+  web.listen(0,'127.0.0.1');realtime.listen(0,'127.0.0.1');
+  await Promise.all([once(web,'listening'),once(realtime,'listening')]);
+  const gateway=createGateway('127.0.0.1',web.address().port,false,{host:'127.0.0.1',port:realtime.address().port});
+  gateway.listen(0,'127.0.0.1');await once(gateway,'listening');
+  t.after(()=>{for(const server of [gateway,web,realtime]){server.closeAllConnections();server.close();}});
+  const url=`http://127.0.0.1:${gateway.address().port}`;
+  assert.equal(await fetch(url+'/socket.io/?EIO=4').then(r=>r.text()),'realtime');
+  assert.equal(await fetch(url+'/api/method/ping').then(r=>r.text()),'web');
+  assert.equal(await fetch(url+'/socket.io-fake/').then(r=>r.text()),'web');
+});
 test('La pasarela conserva cuerpo y cookies; destino fijo y sin proxy CONNECT', async t => {
   const upstream = http.createServer((request,response) => {
     let body='';

@@ -1,5 +1,25 @@
 # Melissa Desktop
 
+Ampliación adicional autorizada el 29/12/2026: leer
+`desktop/DATOS-AMPLIADOS-2026-12-29.md`. Se sustituyeron etiquetas DEMO por nombres
+naturales manteniendo el origen ficticio en el manifiesto privado y el historial.
+Hay 41 empleados y otros 1.000 documentos comerciales, además de asistencias,
+nóminas, logística y activos. Usar `Ampliar-Datos.ps1` para reanudar y
+`verify_population.py` para conciliar el estado actual. `verify_demo.py` conserva
+expectativas históricas que ya no incluyen operaciones posteriores; nunca borrar
+o revertir movimientos para recuperar aquellas cantidades. Se conservan respaldos,
+manifiestos y trazas de la ampliación.
+
+Actualización 29/12/2026: leer `desktop/MEJORAS-2026-12-29.md`. ERPNext propio
+se ejecuta desde una copia privada en el volumen Linux, montada de solo lectura;
+tras traer cambios usar `Actualizar-Codigo-Desktop.ps1` para refrescarla.
+Se recuperaron los bundles base, el inicio directo, el logo temporal y el idioma
+español. El usuario autorizó 1.000 documentos ficticios, 200 clientes y 300
+productos en MELISA Desarrollo; manifiesto idempotente y conciliación conservados.
+No interpretar los totales de las antiguas pruebas como los saldos actuales de
+esta empresa: ahora contiene también la demostración. `Poblar-Demo.ps1` reserva
+una ventana de mantenimiento; no correr la carga masiva con escrituras web.
+
 Esta carpeta contiene el plan y la prueba técnica SQLite autorizada. No comenzar Electron hasta entregar la evidencia y recibir la indicación del usuario.
 
 Actualización: el usuario autorizó expresamente iniciar Electron tras recibir el resultado 8/9 y posponer la corrección de cobros/pagos. Se permite avanzar con el prototipo manteniendo ese defecto documentado. No confundir el prototipo Docker/WSL con el producto nativo independiente.

@@ -60,6 +60,8 @@ class Backend {
     const running = new Set((await this.compose(['ps','--status','running','--services']))
       .trim().split(/\r?\n/).filter(Boolean));
     this.owned = SERVICES.filter(service => !running.has(service));
+    progress('Comprobando código y recursos locales…');
+    await this.compose(['run','--rm','--no-deps','stage'], 210000);
     progress('Preparando ERPNext, SQLite y tareas de fondo…');
     await this.compose(['up','-d','--wait','--wait-timeout','180'], 210000);
     if (!await ping()) throw new Error('El ERP local no respondió. Revise Estado-Melissa-Desktop.bat.');

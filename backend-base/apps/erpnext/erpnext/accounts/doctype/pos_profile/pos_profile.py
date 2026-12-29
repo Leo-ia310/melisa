@@ -126,7 +126,7 @@ class POSProfile(Document):
 					`tabPOS Profile User` pfu, `tabPOS Profile` pf
 				where
 					pf.name = pfu.parent and pfu.user = %s and pf.name != %s and pf.company = %s
-					and pfu.default=1 and pf.disabled = 0""",
+					and pfu.`default`=1 and pf.disabled = 0""",
 				(row.user, self.name, self.company),
 			)
 

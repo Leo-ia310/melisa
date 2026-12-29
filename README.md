@@ -1,10 +1,19 @@
 # Melissa Desktop — plan de implementación
 
+**Datos ampliados:** [nombres naturales, empleados y datos comerciales adicionales](desktop/DATOS-AMPLIADOS-2026-12-29.md).
+El sitio de desarrollo contiene 41 empleados, 301 clientes y 456 artículos;
+su estado actual se verifica con `verify_population.py`.
+
 **Repositorio de trabajo compartido: MELISA Desktop (Electron + ERP + SQLite).** Ver [COLABORACION.md](COLABORACION.md) para clonar, preparar otra computadora y trabajar en las ramas `main`, `backend` y `frontend`.
 
 Documento preparado el **22 de diciembre de 2026**.
 
 **Implementación activa:** [MELISA Desktop 0.2.0](desktop/README.md), escritorio Electron sobre SQLite. Ejecutable para este equipo; Docker/WSL sigue siendo necesario.
+
+**Actualización 29/12/2026:** [logo temporal, recuperación del punto de venta,
+rendimiento, español y 1.000 documentos ficticios conciliados](desktop/MEJORAS-2026-12-29.md).
+Tras actualizar el código del repositorio, ejecutar `Actualizar-Codigo-Desktop.ps1`
+para refrescar la copia de ejecución Linux.
 
 **Actualización 0.2.0:** [9/9 pruebas SQLite, recuperación de backup y backend aislado de internet](desktop/ENTREGA-0.2.0.md). El defecto de cobros/pagos ya se corrigió. El paquete completo con backend independiente está bloqueado por espacio disponible (2–3 GiB; se solicitaron 20 GiB para construcción y restauración de prueba).
 
