@@ -729,6 +729,13 @@ class Company(NestedSet):
 				check_pending_reposting(self.accounts_frozen_till_date, self.name)
 
 	def set_default_accounts(self):
+		# La configuracion regional guarda cuentas con db.set_value antes de este paso:
+		# se cargan para no sobrescribirlas.
+		stored = frappe.db.get_value("Company", self.name, "*", as_dict=True) or {}
+		for field, value in stored.items():
+			if value and field.endswith(("_account", "_billed")) and not self.get(field):
+				self.set(field, value)
+
 		default_accounts = {
 			"default_cash_account": "Cash",
 			"default_bank_account": "Bank",

@@ -1,493 +1,786 @@
 {
-    "country_code": "ni", 
-    "name": "Nicaragua - Catálogo de Cuentas", 
+    "country_code": "ni",
+    "name": "Nicaragua - Catálogo de Cuentas",
     "tree": {
         "Activo": {
             "Activo Corriente": {
                 "Activos Financieros Realizables a Corto Plazo": {
-                    "Bonos y Acciones Disponibles para la Venta": {}, 
-                    "Certificados Bancarios": {}, 
-                    "Inversiones a Corto Plazo": {}, 
-                    "Otros Valores Negociables a Corto Plazo": {}
-                }, 
+                    "Bonos y Acciones Disponibles para la Venta": {
+                        "account_category": "Short-term Investments"
+                    },
+                    "Certificados Bancarios": {
+                        "account_category": "Short-term Investments"
+                    },
+                    "Inversiones a Corto Plazo": {
+                        "account_category": "Short-term Investments"
+                    },
+                    "Otros Valores Negociables a Corto Plazo": {
+                        "account_category": "Short-term Investments"
+                    }
+                },
                 "Cuentas y Documentos por Cobrar a Clientes": {
-                    "Cuentas por Cobrar Moneda Extrangera": {
-                        "account_type": "Receivable"
-                    }, 
+                    "Cuentas por Cobrar Moneda Extranjera": {
+                        "account_type": "Receivable",
+                        "account_category": "Trade Receivables"
+                    },
                     "Cuentas por Cobrar Moneda Nacional": {
-                        "account_type": "Receivable"
-                    }, 
+                        "account_type": "Receivable",
+                        "account_category": "Trade Receivables"
+                    },
                     "Cuentas por Cobrar por Exportaciones": {
-                        "account_type": "Receivable"
-                    }, 
-                    "Documentos por Cobrar Moneda Extrangera": {
-                        "account_type": "Receivable"
-                    }, 
+                        "account_type": "Receivable",
+                        "account_category": "Trade Receivables"
+                    },
+                    "Documentos por Cobrar Moneda Extranjera": {
+                        "account_type": "Receivable",
+                        "account_category": "Trade Receivables"
+                    },
                     "Documentos por Cobrar Moneda Nacional": {
-                        "account_type": "Receivable"
-                    }, 
-                    "Estimacion para Cuentas Incobrables": {}
-                }, 
+                        "account_type": "Receivable",
+                        "account_category": "Trade Receivables"
+                    },
+                    "Estimación para Cuentas Incobrables": {
+                        "account_category": "Trade Receivables"
+                    }
+                },
                 "Efectivo en Caja y Bancos": {
                     "Caja": {
-                        "Caja Chica Moneda Extrangera": {
-                            "account_type": "Cash"
-                        }, 
+                        "Caja Chica Moneda Extranjera": {
+                            "account_type": "Cash",
+                            "account_category": "Cash and Cash Equivalents"
+                        },
                         "Caja Chica Moneda Nacional": {
-                            "account_type": "Cash"
-                        }, 
-                        "Caja General Moneda Extrangera": {
-                            "account_type": "Cash"
-                        }, 
+                            "account_type": "Cash",
+                            "account_category": "Cash and Cash Equivalents"
+                        },
+                        "Caja General Moneda Extranjera": {
+                            "account_type": "Cash",
+                            "account_category": "Cash and Cash Equivalents"
+                        },
                         "Caja General Moneda Nacional": {
-                            "account_type": "Cash"
-                        }, 
+                            "account_type": "Cash",
+                            "account_category": "Cash and Cash Equivalents"
+                        },
                         "Fondos por Depositar": {
-                            "account_type": "Cash"
+                            "account_type": "Cash",
+                            "account_category": "Cash and Cash Equivalents"
                         }
-                    }, 
+                    },
                     "Cuentas Bancarias": {
-                        "Cuenta Corriente Moneda Extrangera": {
-                            "account_type": "Bank"
-                        }, 
+                        "Cuenta Corriente Moneda Extranjera": {
+                            "account_type": "Bank",
+                            "account_category": "Cash and Cash Equivalents"
+                        },
                         "Cuenta Corriente Moneda Nacional": {
-                            "account_type": "Bank"
-                        }, 
+                            "account_type": "Bank",
+                            "account_category": "Cash and Cash Equivalents"
+                        },
                         "account_type": "Bank"
-                    }, 
+                    },
                     "Otros Equivalentes a Efectivo": {
-                        "account_type": "Cash", 
-                        "is_group": 1
+                        "account_type": "Cash",
+                        "is_group": 1,
+                        "account_category": "Cash and Cash Equivalents"
                     }
-                }, 
+                },
                 "Impuestos Acreditables": {
-                    "Anticipos de IR o Pago Minimo Definitivo": {}, 
+                    "Anticipos de IR o Pago Minimo Definitivo": {
+                        "account_category": "Other Current Assets"
+                    },
                     "Impuesto a Valor Agregado Acreditable": {
-                        "Acreditacion Proporcional": {}, 
+                        "Acreditación Proporcional": {
+                            "account_category": "Other Current Assets"
+                        },
                         "IVA Acreditable por Compra de Bienes": {
-                            "account_type": "Tax"
-                        }, 
+                            "account_type": "Tax",
+                            "account_category": "Other Current Assets"
+                        },
                         "IVA Acreditable por Importaciones": {
-                            "account_type": "Tax"
-                        }, 
-                        "IVA Acreditable por Prestacion de Servicios y Uso y Goce de Bienes": {
-                            "account_type": "Tax"
+                            "account_type": "Tax",
+                            "account_category": "Other Current Assets"
+                        },
+                        "IVA Acreditable por Prestación de Servicios y Uso y Goce de Bienes": {
+                            "account_type": "Tax",
+                            "account_category": "Other Current Assets"
                         }
-                    }, 
-                    "Retenciones Definitivas Sobre Rentas o Ganancias de Capital": {}, 
-                    "Retenciones a Cuenta de IMI Acreditables": {}, 
+                    },
+                    "Retenciones Definitivas Sobre Rentas o Ganancias de Capital": {
+                        "account_category": "Other Current Assets"
+                    },
+                    "Retenciones a Cuenta de IMI Acreditables": {
+                        "account_category": "Other Current Assets"
+                    },
                     "Retenciones a Cuenta de IR Acreditables": {
-                        "Retencion Operaciones Targeta Debito/Credito 1.5%": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion por V/Bienes o P/Servicios 2%": {
-                            "account_type": "Tax"
+                        "Retención Operaciones Tarjeta Debito/Credito 1.5%": {
+                            "account_type": "Tax",
+                            "account_category": "Other Current Assets"
+                        },
+                        "Retención por V/Bienes o P/Servicios 2%": {
+                            "account_type": "Tax",
+                            "account_category": "Other Current Assets"
                         }
                     }
-                }, 
+                },
                 "Inventarios": {
                     "Ajuste de Inventarios": {
-                        "account_type": "Stock Adjustment"
-                    }, 
-                    "Todos los Almacenes": {
-                        "account_type": "Stock", 
-                        "is_group": 1
-                    }, 
-                    "account_type": "Stock"
-                }, 
+                        "account_type": "Stock Adjustment",
+                        "account_category": "Stock Assets"
+                    },
+                    "account_type": "Stock",
+                    "Mercaderías en Almacén": {
+                        "account_type": "Stock",
+                        "account_category": "Stock Assets"
+                    }
+                },
                 "Otras Cuentas por Cobrar": {
-                    "account_type": "Receivable", 
-                    "is_group": 1
+                    "account_type": "Receivable",
+                    "is_group": 1,
+                    "account_category": "Other Receivables"
                 }
-            }, 
+            },
             "Activo no Corriente": {
                 "Activo por Impuestos Diferidos": {
-                    "is_group": 1
-                }, 
+                    "is_group": 1,
+                    "account_category": "Other Non-current Assets"
+                },
                 "Activos Intangibles": {
-                    "Amortizacion de Activos Intangibles": {
-                        "is_group": 1
-                    }, 
+                    "Amortización de Activos Intangibles": {
+                        "is_group": 1,
+                        "account_category": "Intangible Assets"
+                    },
                     "Concesiones": {
-                        "is_group": 1
-                    }, 
+                        "is_group": 1,
+                        "account_category": "Intangible Assets"
+                    },
                     "Derechos de Autor": {
-                        "is_group": 1
-                    }, 
-                    "Deterioro de Valor de Activos Intangibles": {}, 
-                    "Gastos de investigacion": {
-                        "is_group": 1
-                    }, 
+                        "is_group": 1,
+                        "account_category": "Intangible Assets"
+                    },
+                    "Deterioro de Valor de Activos Intangibles": {
+                        "account_category": "Intangible Assets"
+                    },
                     "Licencias": {
-                        "is_group": 1
-                    }, 
+                        "is_group": 1,
+                        "account_category": "Intangible Assets"
+                    },
                     "Marcas Registradas": {
-                        "is_group": 1
-                    }, 
+                        "is_group": 1,
+                        "account_category": "Intangible Assets"
+                    },
                     "Patentes": {
-                        "is_group": 1
+                        "is_group": 1,
+                        "account_category": "Intangible Assets"
                     }
-                }, 
+                },
                 "Amortizables": {
-                    "Amortizacion de Activos Amortizables": {}, 
-                    "Deterioro de Valaor de Activos Amortizables": {}, 
-                    "Gastos Pre Operativos": {
-                        "account_type": "Expenses Included In Valuation"
-                    }, 
-                    "Gastos de Consitucion": {
-                        "account_type": "Expenses Included In Valuation"
-                    }, 
+                    "Amortización de Activos Amortizables": {
+                        "account_category": "Intangible Assets"
+                    },
+                    "Deterioro de Valor de Activos Amortizables": {
+                        "account_category": "Intangible Assets"
+                    },
                     "Mejoras en Bienes Arrendados": {
-                        "is_group": 1
+                        "is_group": 1,
+                        "account_category": "Intangible Assets"
                     }
-                }, 
+                },
                 "Bienes en Arrendamiento Financiero": {
-                    "Equipos y Maquinaria en Arrendamiento": {}, 
-                    "Locales y Edificios en Arrendamiento": {}
-                }, 
+                    "Equipos y Maquinaria en Arrendamiento": {
+                        "account_category": "Tangible Assets"
+                    },
+                    "Locales y Edificios en Arrendamiento": {
+                        "account_category": "Tangible Assets"
+                    }
+                },
                 "Cuentas por Cobrar a Largo Plazo": {
-                    "Creditos a Largo Plazo": {
-                        "is_group": 1
+                    "Créditos a Largo Plazo": {
+                        "is_group": 1,
+                        "account_category": "Other Non-current Assets"
                     }
-                }, 
+                },
                 "Inversiones Permanentes": {
-                    "Inversiones Permanentes 1": {
-                        "account_type": "Fixed Asset", 
-                        "is_group": 1
-                    }, 
+                    "Inversiones en Asociadas": {
+                        "account_type": "Fixed Asset",
+                        "is_group": 1,
+                        "account_category": "Long-term Investments"
+                    },
                     "Negocios Conjuntos": {
-                        "account_type": "Fixed Asset", 
-                        "is_group": 1
+                        "account_type": "Fixed Asset",
+                        "is_group": 1,
+                        "account_category": "Long-term Investments"
                     }
-                }, 
+                },
                 "Inversiones a Largo Plazo": {
-                    "Depositos Bancarios a Plazo": {
-                        "is_group": 1
-                    }, 
+                    "Depósitos Bancarios a Plazo": {
+                        "is_group": 1,
+                        "account_category": "Long-term Investments"
+                    },
                     "Intereses percibidos por adelantado": {
-                        "is_group": 1
-                    }, 
-                    "Titulos y Acciones": {
-                        "is_group": 1
+                        "is_group": 1,
+                        "account_category": "Long-term Investments"
+                    },
+                    "Títulos y Acciones": {
+                        "is_group": 1,
+                        "account_category": "Long-term Investments"
                     }
-                }, 
+                },
                 "Propiedad Planta y Equipo": {
-                    "Almacenes": {}, 
-                    "Depresiacion Acumulada": {
-                        "account_type": "Depreciation"
-                    }, 
-                    "Edificios": {}, 
-                    "Equipo de Computo": {}, 
-                    "Maquinaria Industrial": {}, 
-                    "Mobiliario y Equipo de Oficinas": {}, 
-                    "Otra Bienes Mobiliarios": {
-                        "account_type": "Fixed Asset"
-                    }, 
-                    "Otros Activos Inmobiliarios": {}, 
-                    "Parque Vehicular": {}, 
-                    "Terrenos": {}, 
-                    "account_type": "Fixed Asset"
+                    "Almacenes": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Depreciación Acumulada": {
+                        "account_type": "Accumulated Depreciation",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Edificios": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Equipo de Computo": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Maquinaria Industrial": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Mobiliario y Equipo de Oficinas": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Otros Bienes Mobiliarios": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Otros Activos Inmobiliarios": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Parque Vehicular": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "Terrenos": {
+                        "account_type": "Fixed Asset",
+                        "account_category": "Tangible Assets"
+                    },
+                    "account_type": "Fixed Asset",
+                    "Construcciones en Proceso": {
+                        "account_type": "Capital Work in Progress",
+                        "account_category": "Tangible Assets"
+                    }
                 }
-            }, 
+            },
             "root_type": "Asset"
-        }, 
+        },
         "Capital y Patrimonio": {
             "Aporte de Socios": {
                 "Capital": {
                     "Capital Social Pagado": {
-                        "account_type": "Equity"
-                    }, 
+                        "account_type": "Equity",
+                        "account_category": "Share Capital"
+                    },
                     "Capital Social no Pagado": {
-                        "account_type": "Equity"
+                        "account_type": "Equity",
+                        "account_category": "Share Capital"
                     }
                 }
-            }, 
+            },
             "Donaciones": {
-                "is_group": 1
-            }, 
+                "is_group": 1,
+                "account_category": "Reserves and Surplus"
+            },
             "Ganancias Acumuladas": {
                 "Reservas": {
                     "Reservas Legales": {
-                        "account_type": "Equity"
-                    }, 
+                        "account_type": "Equity",
+                        "account_category": "Reserves and Surplus"
+                    },
                     "Reservas Voluntarias": {
-                        "account_type": "Equity"
+                        "account_type": "Equity",
+                        "account_category": "Reserves and Surplus"
                     }
-                }, 
+                },
                 "Resultados": {
                     "Ajustes a Periodos Anteriores": {
-                        "account_type": "Equity"
-                    }, 
+                        "account_type": "Equity",
+                        "account_category": "Reserves and Surplus"
+                    },
                     "Resultado del ejercicio": {
-                        "account_type": "Equity"
-                    }, 
+                        "account_type": "Equity",
+                        "account_category": "Reserves and Surplus"
+                    },
                     "Resultados Acumulados": {
-                        "account_type": "Equity"
+                        "account_type": "Equity",
+                        "account_category": "Reserves and Surplus"
                     }
                 }
-            }, 
+            },
             "root_type": "Equity"
-        }, 
+        },
         "Costos y Gastos": {
             "Costo de Venta": {
                 "Costo de Bienes": {
-                    "account_type": "Cost of Goods Sold"
-                }, 
-                "Costo de Produccion": {
-                    "account_type": "Cost of Goods Sold"
-                }, 
+                    "account_type": "Cost of Goods Sold",
+                    "account_category": "Cost of Goods Sold"
+                },
+                "Costo de Producción": {
+                    "account_type": "Cost of Goods Sold",
+                    "account_category": "Cost of Goods Sold"
+                },
                 "Costo de Servicios": {
-                    "account_type": "Cost of Goods Sold"
-                }, 
+                    "account_type": "Cost of Goods Sold",
+                    "account_category": "Cost of Goods Sold"
+                },
                 "account_type": "Cost of Goods Sold"
-            }, 
-            "Costos y Gastos No Deducibles": {}, 
-            "Gastopor Depreciacion": {
-                "account_type": "Depreciation"
-            }, 
-            "Gastos de Administracion": {
-                "Alquileres": {}, 
-                "Amortizaciones": {}, 
-                "Ayuda a Empleados": {}, 
-                "Capacitacion al Personal": {}, 
-                "Combustible": {}, 
-                "Cuentas Incobrables": {}, 
-                "Donaciones 1": {}, 
-                "Fletes y Correos": {}, 
-                "Gastos Varios": {}, 
-                "IVA Proporcional no Acreditado": {}, 
-                "Impuesto Municipal": {}, 
-                "Inatec": {}, 
-                "Indemnizacion": {}, 
-                "Mantenimiento y Reparaciones": {}, 
-                "Matricula": {}, 
-                "Papeleria": {}, 
-                "Recoleccion de Basura": {}, 
-                "Representacion": {}, 
-                "Seguros": {}, 
-                "Servicios Basicos": {
-                    "Agua Potable": {}, 
-                    "Celular": {}, 
-                    "Costos por Servicios WEB": {}, 
-                    "Energia Electrica": {}, 
-                    "Internet": {}, 
-                    "Telefono Fijo": {}
-                }, 
-                "Uniformes": {}, 
-                "Vigilancia": {}
-            }, 
+            },
+            "Costos y Gastos No Deducibles": {
+                "account_category": "Operating Expenses"
+            },
+            "Gasto por Depreciación": {
+                "account_type": "Depreciation",
+                "account_category": "Operating Expenses"
+            },
+            "Gastos de Administración": {
+                "Alquileres": {
+                    "account_category": "Operating Expenses"
+                },
+                "Amortizaciones": {
+                    "account_category": "Operating Expenses"
+                },
+                "Ayuda a Empleados": {
+                    "account_category": "Operating Expenses"
+                },
+                "Capacitación al Personal": {
+                    "account_category": "Operating Expenses"
+                },
+                "Combustible": {
+                    "account_category": "Operating Expenses"
+                },
+                "Cuentas Incobrables": {
+                    "account_category": "Operating Expenses"
+                },
+                "Donaciones Otorgadas": {
+                    "account_category": "Operating Expenses"
+                },
+                "Fletes y Correos": {
+                    "account_category": "Operating Expenses"
+                },
+                "Gastos Varios": {
+                    "account_category": "Operating Expenses"
+                },
+                "IVA Proporcional no Acreditado": {
+                    "account_category": "Operating Expenses"
+                },
+                "Impuesto Municipal": {
+                    "account_category": "Operating Expenses"
+                },
+                "Inatec": {
+                    "account_category": "Operating Expenses"
+                },
+                "Indemnización": {
+                    "account_category": "Operating Expenses"
+                },
+                "Mantenimiento y Reparaciones": {
+                    "account_category": "Operating Expenses"
+                },
+                "Matrícula": {
+                    "account_category": "Operating Expenses"
+                },
+                "Papelería": {
+                    "account_category": "Operating Expenses"
+                },
+                "Recolección de Basura": {
+                    "account_category": "Operating Expenses"
+                },
+                "Representación": {
+                    "account_category": "Operating Expenses"
+                },
+                "Seguros": {
+                    "account_category": "Operating Expenses"
+                },
+                "Servicios Básicos": {
+                    "Agua Potable": {
+                        "account_category": "Operating Expenses"
+                    },
+                    "Celular": {
+                        "account_category": "Operating Expenses"
+                    },
+                    "Costos por Servicios WEB": {
+                        "account_category": "Operating Expenses"
+                    },
+                    "Energía Eléctrica": {
+                        "account_category": "Operating Expenses"
+                    },
+                    "Internet": {
+                        "account_category": "Operating Expenses"
+                    },
+                    "Teléfono Fijo": {
+                        "account_category": "Operating Expenses"
+                    }
+                },
+                "Uniformes": {
+                    "account_category": "Operating Expenses"
+                },
+                "Vigilancia": {
+                    "account_category": "Operating Expenses"
+                },
+                "Gastos Pre Operativos": {
+                    "account_category": "Operating Expenses"
+                },
+                "Gastos de Constitución": {
+                    "account_category": "Operating Expenses"
+                },
+                "Gastos de Investigación": {
+                    "account_category": "Operating Expenses"
+                }
+            },
             "Gastos de Ventas": {
-                "Fletes": {}, 
-                "Mercadeo": {}, 
-                "Muestras Gratis": {}, 
-                "Promociones": {}, 
-                "Publicidad": {}, 
-                "Regalosa Clientes": {}
-            }, 
-            "Gastos por Salarios y Otras Compensaciones": {}, 
-            "Gastos por Servicios Profesionales y Tecnicos": {}, 
-            "Impuesto por Rentas y Ganancias de Capital": {}, 
-            "Impuesto sobre la Rentade Activividades Economicas": {}, 
+                "Fletes": {
+                    "account_category": "Operating Expenses"
+                },
+                "Mercadeo": {
+                    "account_category": "Operating Expenses"
+                },
+                "Muestras Gratis": {
+                    "account_category": "Operating Expenses"
+                },
+                "Promociones": {
+                    "account_category": "Operating Expenses"
+                },
+                "Publicidad": {
+                    "account_category": "Operating Expenses"
+                },
+                "Regalos a Clientes": {
+                    "account_category": "Operating Expenses"
+                }
+            },
+            "Gastos por Salarios y Otras Compensaciones": {
+                "account_category": "Operating Expenses"
+            },
+            "Gastos por Servicios Profesionales y Técnicos": {
+                "account_category": "Operating Expenses"
+            },
+            "Impuesto por Rentas y Ganancias de Capital": {
+                "account_category": "Tax Expense"
+            },
+            "Impuesto sobre la Renta de Actividades Económicas": {
+                "account_category": "Tax Expense"
+            },
             "Otros Gastos": {
-                "Certificacion de Cheques y Chequeras": {}, 
-                "Perdida Cambiario": {}, 
-                "P\u00e9rdida en Venta de Activo Fijo": {
-                    "account_type": "Cost of Goods Sold"
-                }, 
-                "Siniestros": {}
-            }, 
-            "root_type": "Expense"
-        }, 
+                "Certificación de Cheques y Chequeras": {
+                    "account_category": "Operating Expenses"
+                },
+                "Pérdida en Venta de Activo Fijo": {
+                    "account_category": "Operating Expenses"
+                },
+                "Siniestros": {
+                    "account_category": "Operating Expenses"
+                },
+                "Ajuste por Redondeo": {
+                    "account_type": "Round Off",
+                    "account_category": "Operating Expenses"
+                },
+                "Castigo de Cuentas": {
+                    "account_category": "Operating Expenses"
+                },
+                "Ganancia o Pérdida en Venta de Activos": {
+                    "account_category": "Operating Expenses"
+                }
+            },
+            "root_type": "Expense",
+            "Gastos Financieros": {
+                "Intereses Pagados": {
+                    "account_category": "Finance Costs"
+                },
+                "Comisiones Bancarias": {
+                    "account_category": "Finance Costs"
+                },
+                "Pérdida Cambiaria": {
+                    "account_category": "Finance Costs"
+                },
+                "Diferencial Cambiario": {
+                    "account_category": "Finance Costs"
+                }
+            }
+        },
         "Ingresos": {
-            "Ingresos no Grabables": {
-                "Ingreso por Rentas y Ganacias de Capital sujetas a Retencion Definitiva": {}, 
-                "Interes Bancarios": {}, 
-                "Otros Ingresos no Grabables": {}
-            }, 
-            "Otros Ingresos Grabables": {
-                "Ganacia Cambiaria": {}, 
-                "Otros Ingresos Grabables 1": {}, 
-                "Sobrante en Arqueo de Caja": {}
-            }, 
+            "Ingresos no Gravables": {
+                "Ingreso por Rentas y Ganancias de Capital sujetas a Retención Definitiva": {
+                    "account_category": "Investment Income"
+                },
+                "Interes Bancarios": {
+                    "account_category": "Investment Income"
+                },
+                "Otros Ingresos no Gravables": {
+                    "account_category": "Other Operating Income"
+                }
+            },
+            "Otros Ingresos Gravables": {
+                "Ganancia Cambiaria": {
+                    "account_category": "Other Operating Income"
+                },
+                "Otros Ingresos Gravables Diversos": {
+                    "account_category": "Other Operating Income"
+                },
+                "Sobrante en Arqueo de Caja": {
+                    "account_category": "Other Operating Income"
+                }
+            },
             "Ventas": {
-                "Venta de Bienes o Prestacion de Servicios Exentos": {}, 
-                "Venta de Bienes o Prestacion de Servicios Exonerados": {}, 
-                "Venta de Bienes o Prestacion de Servicios Grabados": {}, 
-                "Venta por Exportaciones": {}
-            }, 
+                "Venta de Bienes o Prestación de Servicios Exentos": {
+                    "account_type": "Income Account",
+                    "account_category": "Revenue from Operations"
+                },
+                "Venta de Bienes o Prestación de Servicios Exonerados": {
+                    "account_type": "Income Account",
+                    "account_category": "Revenue from Operations"
+                },
+                "Venta de Bienes o Prestación de Servicios Gravados": {
+                    "account_type": "Income Account",
+                    "account_category": "Revenue from Operations"
+                },
+                "Venta por Exportaciones": {
+                    "account_type": "Income Account",
+                    "account_category": "Revenue from Operations"
+                }
+            },
             "root_type": "Income"
-        }, 
+        },
         "Pasivo": {
             "Obligaciones por Arrendamiento Financiero a Largo Plazo": {
-                "is_group": 1
-            }, 
+                "is_group": 1,
+                "account_category": "Long-term Borrowings"
+            },
             "Pasivo Corriente": {
-                "Anticipos de Clientes": {}, 
+                "Anticipos de Clientes": {
+                    "account_category": "Other Current Liabilities"
+                },
                 "Cuentas por Pagar Proveedores": {
                     "Bienes Adquiridos no Pagados": {
-                        "account_type": "Stock Received But Not Billed"
-                    }, 
-                    "Cuentas por Pagar Moneda Extrangera": {
-                        "account_type": "Payable"
-                    }, 
+                        "account_type": "Stock Received But Not Billed",
+                        "account_category": "Trade Payables"
+                    },
+                    "Cuentas por Pagar Moneda Extranjera": {
+                        "account_type": "Payable",
+                        "account_category": "Trade Payables"
+                    },
                     "Cuentas por Pagar Moneda Nacional": {
-                        "account_type": "Payable"
-                    }, 
+                        "account_type": "Payable",
+                        "account_category": "Trade Payables"
+                    },
                     "Cuentas por Pagar por Importaciones": {
-                        "account_type": "Payable"
-                    }, 
-                    "Documentos por Pagar Moneda Extrangera": {
-                        "account_type": "Payable"
-                    }, 
+                        "account_type": "Payable",
+                        "account_category": "Trade Payables"
+                    },
+                    "Documentos por Pagar Moneda Extranjera": {
+                        "account_type": "Payable",
+                        "account_category": "Trade Payables"
+                    },
                     "Documentos por Pagar Moneda Nacional": {
-                        "account_type": "Payable"
+                        "account_type": "Payable",
+                        "account_category": "Trade Payables"
+                    },
+                    "Activos Recibidos no Facturados": {
+                        "account_type": "Asset Received But Not Billed",
+                        "account_category": "Trade Payables"
                     }
-                }, 
+                },
                 "Gastos por Pagar": {
                     "Prestaciones Sociales": {
-                        "is_group": 1
-                    }, 
-                    "Salarios por Pagar": {}, 
-                    "Servicios Basicos 1": {
-                        "is_group": 1
+                        "is_group": 1,
+                        "account_category": "Other Payables"
+                    },
+                    "Salarios por Pagar": {
+                        "account_category": "Other Payables"
+                    },
+                    "Servicios Básicos por Pagar": {
+                        "is_group": 1,
+                        "account_category": "Other Payables"
                     }
-                }, 
+                },
                 "Impuestos por Pagar": {
                     "Impuesto al Valor Agregado por Pagar": {
-                        "account_type": "Tax"
-                    }, 
-                    "Impuesto sobre la Renta por Actividades Economicas": {
-                        "account_type": "Tax"
-                    }, 
+                        "account_type": "Tax",
+                        "account_category": "Current Tax Liabilities"
+                    },
+                    "Impuesto sobre la Renta por Actividades Económicas": {
+                        "account_type": "Tax",
+                        "account_category": "Current Tax Liabilities"
+                    },
                     "Impuestos Municipales": {
                         "Impuesto Municipal Sobre Ingresos": {
-                            "account_type": "Tax"
-                        }, 
-                        "Matricula Municipal": {
-                            "account_type": "Tax"
-                        }, 
-                        "Recoleccion Basura": {
-                            "account_type": "Tax"
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Matrícula Municipal": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Recolección Basura": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
                         }
                     }
-                }, 
+                },
                 "Otras Cuentas por Pagar": {
-                    "is_group": 1
-                }, 
+                    "is_group": 1,
+                    "account_category": "Other Payables"
+                },
                 "Pasivos Financieros a Corto Plazo": {
                     "Otras Deudas Bancarias": {
-                        "is_group": 1
-                    }, 
-                    "Prestamos por Pagar a Corto Plazo": {
-                        "is_group": 1
-                    }, 
+                        "is_group": 1,
+                        "account_category": "Short-term Borrowings"
+                    },
+                    "Préstamos por Pagar a Corto Plazo": {
+                        "is_group": 1,
+                        "account_category": "Short-term Borrowings"
+                    },
                     "Sobregiros Bancarios": {
-                        "is_group": 1
+                        "is_group": 1,
+                        "account_category": "Short-term Borrowings"
                     }
-                }, 
+                },
                 "Provisiones por Pagar": {
                     "Pasivos Laborales": {
-                        "Aguinaldo por Pagar": {}, 
-                        "Indemnizacion Laboral": {}
-                    }, 
-                    "Reclamos por Pagar": {}, 
-                    "Responsabilidad frente a terceros": {}
-                }, 
+                        "Aguinaldo por Pagar": {
+                            "account_category": "Short-term Provisions"
+                        },
+                        "Indemnización Laboral": {
+                            "account_category": "Short-term Provisions"
+                        }
+                    },
+                    "Reclamos por Pagar": {
+                        "account_category": "Short-term Provisions"
+                    },
+                    "Responsabilidad frente a terceros": {
+                        "account_category": "Short-term Provisions"
+                    }
+                },
                 "Retenciones por Pagar": {
-                    "Rentas de Actividades Economicas": {
+                    "Rentas de Actividades Económicas": {
                         "Otras Retenciones 10%": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion 10% Servicios Profesionales": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion 2% por C/Bienes o P/Servicios": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion 3% compra Bienes Agropecuarios": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion 5% compra Madera en Rollo": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 1.5% Actividades Economicas No Residentes": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 10% Actividades Economicas No Residentes": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 15% Actividades Economicas No Residentes": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 3% Actividades Economicas No Residentes": {
-                            "account_type": "Tax"
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención 10% Servicios Profesionales": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención 2% por C/Bienes o P/Servicios": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención 3% compra Bienes Agropecuarios": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención 5% compra Madera en Rollo": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 1.5% Actividades Económicas No Residentes": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 10% Actividades Económicas No Residentes": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 15% Actividades Económicas No Residentes": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 3% Actividades Económicas No Residentes": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
                         }
-                    }, 
+                    },
                     "Rentas del Trabajo": {
-                        "Retencion Definitiva 10% por Rentas del Trabajo - Indemnizacion Adicional": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 12.5% por Rentas del Trabajo - Dietas": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 15% por Rentas del Trabajo - No Residentes": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Rentas del Trabajo Tarifa Progresiva": {
-                            "account_type": "Tax"
+                        "Retención Definitiva 10% por Rentas del Trabajo - Indemnización Adicional": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 12.5% por Rentas del Trabajo - Dietas": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 15% por Rentas del Trabajo - No Residentes": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Rentas del Trabajo Tarifa Progresiva": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
                         }
-                    }, 
+                    },
                     "Rentas y Ganancias de Capital": {
-                        "Retencion Definitiva 0.25% Transacciones Bursatiles": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 1% Transacciones Bursatiles": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 1.5% Transacciones Bursatiles": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 10% por Ganancia de Capital": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 2% Transacciones Bursatiles": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Definitiva 5% por Rentas de Capital": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Defintiva 10% por Rentas de Capital": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retencion Defintiva 15% por Rentas de Capital": {
-                            "account_type": "Tax"
-                        }, 
-                        "Retenciones Defintiva 5% Fondos de Inversion": {
-                            "account_type": "Tax"
+                        "Retención Definitiva 0.25% Transacciones Bursátiles": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 1% Transacciones Bursátiles": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 1.5% Transacciones Bursátiles": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 10% por Ganancia de Capital": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 2% Transacciones Bursátiles": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 5% por Rentas de Capital": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 10% por Rentas de Capital": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retención Definitiva 15% por Rentas de Capital": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
+                        },
+                        "Retenciones Definitiva 5% Fondos de Inversión": {
+                            "account_type": "Tax",
+                            "account_category": "Current Tax Liabilities"
                         }
-                    }, 
-                    "Retencion 17% Operaciones con Paraisos Fiscales": {
-                        "account_type": "Tax"
+                    },
+                    "Retención 17% Operaciones con Paraísos Fiscales": {
+                        "account_type": "Tax",
+                        "account_category": "Current Tax Liabilities"
                     }
                 }
-            }, 
+            },
             "Pasivo No Corriente": {
-                "Cuentas por Pagar a Largo Plaso": {
-                    "is_group": 1
-                }, 
+                "Cuentas por Pagar a Largo Plazo": {
+                    "is_group": 1,
+                    "account_category": "Other Non-current Liabilities"
+                },
                 "Otras Cuentas por Pagar a Largo Plazo": {
-                    "is_group": 1
-                }, 
-                "Otros Pasivos Financieros a Largo Plaso": {
-                    "is_group": 1
-                }, 
-                "Prestamos a Largo Plazo": {
-                    "is_group": 1
+                    "is_group": 1,
+                    "account_category": "Other Non-current Liabilities"
+                },
+                "Otros Pasivos Financieros a Largo Plazo": {
+                    "is_group": 1,
+                    "account_category": "Long-term Borrowings"
+                },
+                "Préstamos a Largo Plazo": {
+                    "is_group": 1,
+                    "account_category": "Long-term Borrowings"
                 }
-            }, 
+            },
             "Pasivo por Impuestos Diferidos": {
-                "is_group": 1
-            }, 
+                "is_group": 1,
+                "account_category": "Other Non-current Liabilities"
+            },
             "root_type": "Liability"
         }
     }

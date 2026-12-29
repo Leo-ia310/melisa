@@ -25,6 +25,19 @@ class InvalidAccountMergeError(frappe.ValidationError):
 	pass
 
 
+def inherit_account_category(account):
+	"""Una cuenta nueva sin categoria no saldria en los estados: toma la de una cuenta hermana."""
+	if account.is_group or account.account_category or not account.parent_account:
+		return
+	if frappe.db.get_value("Company", account.company, "country") != "Nicaragua":
+		return
+	account.account_category = frappe.db.get_value(
+		"Account",
+		{"parent_account": account.parent_account, "is_group": 0, "account_category": ["is", "set"]},
+		"account_category",
+	)
+
+
 class Account(NestedSet):
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
@@ -111,6 +124,7 @@ class Account(NestedSet):
 		self.name = get_autoname_with_number(self.account_number, self.account_name, self.company)
 
 	def validate(self):
+		inherit_account_category(self)
 		if frappe.local.flags.allow_unverified_charts:
 			return
 		self.validate_parent()

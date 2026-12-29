@@ -4507,9 +4507,94 @@
 	},
 
 	"Nicaragua": {
-		"Nicaragua Tax": {
-			"account_name": "VAT",
-			"tax_rate": 15.00
+		"tax_categories": [],
+		"chart_of_accounts": {
+			"Nicaragua - Catálogo de Cuentas": {
+				"sales_tax_templates": [
+					{
+						"title": "IVA 15%",
+						"is_default": 1,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "Impuesto al Valor Agregado por Pagar",
+									"tax_rate": 15.0
+								}
+							}
+						]
+					}
+				],
+				"purchase_tax_templates": [
+					{
+						"title": "IVA 15% Bienes",
+						"is_default": 1,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "IVA Acreditable por Compra de Bienes",
+									"tax_rate": 15.0,
+									"root_type": "Asset"
+								}
+							}
+						]
+					},
+					{
+						"title": "IVA 15% Servicios",
+						"is_default": 0,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "IVA Acreditable por Prestación de Servicios y Uso y Goce de Bienes",
+									"tax_rate": 15.0,
+									"root_type": "Asset"
+								}
+							}
+						]
+					}
+				],
+				"item_tax_templates": [
+					{
+						"title": "IVA 15%",
+						"taxes": [
+							{
+								"tax_type": {
+									"account_name": "Impuesto al Valor Agregado por Pagar",
+									"tax_rate": 15.0
+								}
+							}
+						]
+					}
+				]
+			},
+			"*": {
+				"*": [
+					{
+						"title": "Nicaragua Tax",
+						"is_default": 0,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "VAT",
+									"tax_rate": 15.0
+								}
+							}
+						]
+					}
+				],
+				"item_tax_templates": [
+					{
+						"title": "Nicaragua Tax",
+						"taxes": [
+							{
+								"tax_type": {
+									"account_name": "VAT",
+									"tax_rate": 15.0
+								}
+							}
+						]
+					}
+				]
+			}
 		}
 	},
 

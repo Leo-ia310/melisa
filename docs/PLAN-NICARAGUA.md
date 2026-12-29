@@ -83,6 +83,8 @@ Se conservan la licencia GPL-3.0 y los créditos; si MELISA se entrega a tercero
 | 6. Nómina | INSS, INATEC, IR, prestaciones | Planilla de prueba verificada |
 | 7. Interfaz | Menús, roles, impresión | Un contador completa el ciclo sin ayuda |
 
+**Fase 1 hecha (28/12/2026).** Pendiente para la fase 2: categorías propias de la norma (impuesto diferido, propiedades de inversión, beneficios a empleados, anticipos de clientes, gastos de venta y administración), junto con las plantillas en español.
+
 ## 5. Pendiente de un contador
 
 Edición aplicable, políticas contables, tasas vigentes, formatos de la DGI y ejemplos reales (sin datos sensibles) para validar.
