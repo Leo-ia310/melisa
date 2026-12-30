@@ -14,6 +14,10 @@ if(-not(Test-Path -LiteralPath $secret)){
 }
 & docker volume inspect melisa_bench-data --format '{{.Name}}' | Out-Null
 if($LASTEXITCODE -ne 0){throw 'Primero instalar backend-base con Instalar-MELISA.bat. Ver COLABORACION.md.'}
+# Un volumen nuevo pertenece a root: el usuario frappe necesita escribir en estas
+# dos carpetas. Sin recursion, para no tocar los montajes de referencia.
+& docker compose -f compose.sqlite.yml run --rm --no-deps --user root stage bash -c 'mkdir -p /workspace/development/frappe-bench && chown frappe:frappe /workspace/development /workspace/development/frappe-bench'
+if($LASTEXITCODE -ne 0){throw 'No se pudieron preparar los permisos del volumen'}
 & docker compose -f compose.sqlite.yml run --rm --no-deps stage
 if($LASTEXITCODE -ne 0){throw 'No se pudo preparar el código y los recursos del escritorio'}
 & docker compose -f compose.sqlite.yml up -d dev
